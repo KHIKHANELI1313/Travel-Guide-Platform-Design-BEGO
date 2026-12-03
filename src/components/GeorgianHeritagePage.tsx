@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProp
 import "./georgian-heritage.css"
 import "./georgian-heritage-pages.css"
 import "./georgian-heritage-planner.css"
+import "./georgian-heritage-antique.css"
 import GeorgiaAntiqueMap, { type MonumentIcon } from "./GeorgiaAntiqueMap"
 import { AUTO_REVEAL_SELECTOR, canAutoReveal } from "@/lib/autoReveal"
 import { FP_LOCK_MS, useFullPage } from "@/lib/useFullPage"
@@ -365,7 +366,7 @@ function GeorgianFlag() {
 
 
 export default function GeorgianHeritagePage({ onBack, onSelectRegion: selectRegion, initialView = "home" }: GeorgianHeritagePageProps) {
-  const [theme, setTheme] = useState<Theme>(() => (readStored("gh-theme") === "light" ? "light" : "dark"))
+  const [theme, setTheme] = useState<Theme>(() => (readStored("gh-theme") === "dark" ? "dark" : "light"))
   const [lang, setLang] = useState<Lang>(() => (readStored("gh-lang") === "en" ? "en" : "ka"))
   const [view, setView] = useState<View>(initialView)
   const onSelectRegion = (regionId: string) => selectRegion(regionId, view)

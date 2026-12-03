@@ -1,0 +1,491 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+/* ============================================================
+   GEORGIAN HERITAGE — ANTIQUE LAYER
+   Textured, manuscript-style skin for the Digital Atlas.
+   Loaded LAST — only overrides visuals; layout/logic untouched.
+   Light  = aged parchment, iron-gall ink, cinnabar & leaf gold
+   Dark   = "night manuscript": walnut leather, candle-lit gold
+   ============================================================ */
+
+.gh{
+  /* palette — dark / night manuscript */
+  --ink:#ecdfc0;
+  --ink-soft:#bfae8a;
+  --cinnabar:#c0573f;
+  --cinnabar-deep:#8e2f22;
+  --gold:#d4ad62;
+  --gold-deep:#a07a35;
+  --gold-hi:#ecd08f;
+  --leaf:#7f9a6a;
+
+  --navy:#1b140d;
+  --navy-2:#241a10;
+  --navy-3:#120d08;
+  --red:var(--gold-deep);
+  --red-bright:var(--gold);
+  --blue:var(--gold);
+  --blue-bright:var(--gold-hi);
+  --green:var(--leaf);
+  --green-bright:#a2b98c;
+  --grad:linear-gradient(90deg,var(--cinnabar-deep),var(--gold) 50%,var(--gold-deep));
+
+  --bg:#1b140d;
+  --bg-2:#231910;
+  --bg-3:#110c07;
+  --text:var(--ink);
+  --muted:var(--ink-soft);
+  --card:#261c12;
+  --border:rgba(212,173,98,.34);
+  --border-soft:rgba(212,173,98,.16);
+  --shadow:0 2px 0 rgba(0,0,0,.25),0 22px 48px rgba(0,0,0,.5);
+  --radius:6px;
+  --radius-lg:8px;
+
+  /* textures */
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .12  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --fibers:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.012 .09' numOctaves='4' seed='7'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .32  0 0 0 0 .16  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --rosette:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'><g fill='none' stroke='%23b08a45' stroke-width='3.2' stroke-linecap='round'><path d='M0 -8 C 14 -8 22 -22 14 -36'/><path d='M0 -8 C 14 -8 22 -22 14 -36' transform='rotate(51.4)'/><path d='M0 -8 C 14 -8 22 -22 14 -36' transform='rotate(102.8)'/><path d='M0 -8 C 14 -8 22 -22 14 -36' transform='rotate(154.2)'/><path d='M0 -8 C 14 -8 22 -22 14 -36' transform='rotate(205.6)'/><path d='M0 -8 C 14 -8 22 -22 14 -36' transform='rotate(257)'/><path d='M0 -8 C 14 -8 22 -22 14 -36' transform='rotate(308.4)'/><circle r='44' stroke-width='1.6'/><circle r='4' fill='%23b08a45'/></g></svg>");
+  --rule:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='18' viewBox='0 0 240 18'><g fill='none' stroke='%23b08a45' stroke-width='1.2'><path d='M0 9 H96'/><path d='M144 9 H240'/><path d='M108 9 L120 1 L132 9 L120 17 Z'/><path d='M100 9 L106 5 L112 9 L106 13 Z' /><path d='M128 9 L134 5 L140 9 L134 13 Z'/></g><circle cx='120' cy='9' r='2.4' fill='%23b08a45'/></svg>");
+
+  font-family:'Noto Sans Georgian',system-ui,sans-serif;
+  background-color:var(--bg);
+  background-image:var(--fibers);
+}
+
+.gh[data-theme="light"]{
+  --ink:#2a1d10;
+  --ink-soft:#6a5236;
+  --cinnabar:#9b2f20;
+  --cinnabar-deep:#7a2216;
+  --gold:#a77c2e;
+  --gold-deep:#7e5a1c;
+  --gold-hi:#c89a45;
+  --leaf:#4f6b3c;
+
+  --red:var(--cinnabar);
+  --red-bright:var(--cinnabar);
+  --blue:var(--gold-deep);
+  --blue-bright:var(--gold);
+  --green:var(--leaf);
+  --green-bright:#5f7d49;
+  --grad:linear-gradient(90deg,var(--cinnabar),var(--gold) 55%,var(--gold-deep));
+
+  --bg:#efe2c4;
+  --bg-2:#e7d7b3;
+  --bg-3:#dcc89d;
+  --snow:#efe2c4;
+  --text:var(--ink);
+  --muted:var(--ink-soft);
+  --card:#f5ead1;
+  --border:rgba(94,64,28,.38);
+  --border-soft:rgba(94,64,28,.18);
+  --shadow:0 1px 0 rgba(255,255,255,.5) inset,0 18px 40px rgba(74,48,18,.22);
+}
+
+/* ---------- global paper texture: grain + vignette over everything ---------- */
+.gh::before,
+.gh::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:95}
+.gh::before{background-image:var(--grain);opacity:.32;mix-blend-mode:overlay}
+.gh[data-theme="light"]::before{opacity:.55;mix-blend-mode:multiply}
+.gh::after{
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 50%,transparent 55%,rgba(10,6,2,.55) 100%);
+}
+.gh[data-theme="light"]::after{
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 50%,transparent 58%,rgba(110,72,24,.30) 100%),
+    radial-gradient(circle at 12% 18%,rgba(140,96,40,.10),transparent 18%),
+    radial-gradient(circle at 86% 72%,rgba(140,96,40,.09),transparent 16%),
+    radial-gradient(circle at 64% 8%,rgba(140,96,40,.07),transparent 12%);
+}
+
+/* parchment sheets on every section panel */
+.gh .sec,
+.gh .fp > .sec,
+.gh .page{background-image:var(--fibers)}
+.gh .sec-alt,
+.gh .fp > .sec-alt{
+  background-color:var(--bg-2);
+  background-image:
+    var(--fibers),
+    linear-gradient(180deg,rgba(0,0,0,.06),transparent 18%,transparent 82%,rgba(0,0,0,.06));
+}
+
+/* ---------- typography: manuscript serif ---------- */
+.gh h1,.gh h2,.gh h3,.gh h4{
+  font-family:'Noto Serif Georgian','Cormorant Garamond',Georgia,serif;
+  font-weight:700;letter-spacing:.01em;
+}
+.gh .sec-head h2,
+.gh .bento-head h2,
+.gh .page-hero h1,
+.gh .ph-title{
+  text-shadow:0 1px 0 rgba(255,255,255,.04);
+}
+.gh[data-theme="light"] .sec-head h2,
+.gh[data-theme="light"] .bento-head h2{text-shadow:0 1px 0 rgba(255,250,235,.6)}
+
+/* body copy in sections reads like a printed page */
+.gh .sec-head p,
+.gh .spot-copy p,
+.gh .ptl-body p,
+.gh .htl-body p{font-family:'Noto Serif Georgian',Georgia,serif;font-weight:400}
+
+/* illuminated initial on section lead paragraphs */
+.gh .sec-head > p:first-of-type::first-letter{
+  float:left;font-family:'Noto Serif Georgian',serif;font-weight:800;
+  font-size:3.1em;line-height:.9;margin:.06em .12em 0 0;padding:.08em .14em;
+  color:var(--cinnabar);border:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(212,173,98,.18),transparent);
+}
+
+/* gradient text → leaf-gold */
+.gh .grad-text{
+  background:linear-gradient(100deg,var(--gold-deep),var(--gold-hi) 45%,var(--gold-deep) 70%,var(--cinnabar));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* eyebrow: ornamented rubric */
+.gh .eyebrow{
+  font-family:'Noto Serif Georgian',serif;font-weight:600;
+  color:var(--cinnabar);letter-spacing:.32em;font-size:12.5px;
+}
+.gh .eyebrow::before{
+  width:46px;height:12px;border-radius:0;background:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='46' height='12'><g fill='none' stroke='%23b08a45' stroke-width='1.2'><path d='M0 6 H32'/><path d='M34 6 L40 1 L46 6 L40 11 Z'/></g></svg>");
+  background-repeat:no-repeat;
+}
+
+/* section title underline → ornamental rule */
+.gh .sec-head h2::after{
+  height:18px;width:0;border-radius:0;background:var(--rule) left center/240px 18px no-repeat;bottom:-6px;
+}
+.gh .sec-head.in h2::after{width:240px}
+.gh .sec-head h2{padding-bottom:24px}
+
+/* centred ornament helper */
+.gh .ornament::before,.gh .ornament::after{background:linear-gradient(90deg,transparent,var(--gold));height:1px}
+.gh .ornament::after{background:linear-gradient(90deg,var(--gold),transparent)}
+
+/* ---------- navigation: a printed masthead ---------- */
+.gh .nav{
+  background:linear-gradient(180deg,rgba(18,12,7,.94),rgba(18,12,7,.78));
+  border-bottom:1px solid var(--border);
+  box-shadow:0 3px 0 -2px var(--border),0 10px 30px rgba(0,0,0,.35);
+  backdrop-filter:blur(6px) sepia(.3);
+}
+.gh .nav.scrolled{background:rgba(18,12,7,.97)}
+.gh[data-theme="light"] .nav,
+.gh[data-theme="light"] .nav.scrolled{
+  background:rgba(239,226,196,.95) var(--fibers);
+  box-shadow:0 3px 0 -2px var(--border),0 10px 28px rgba(74,48,18,.18);
+}
+.gh .logo{position:relative;padding-left:44px}
+.gh .logo::before{
+  content:"";position:absolute;left:0;top:50%;width:34px;height:34px;margin-top:-17px;
+  background:var(--rosette) center/contain no-repeat;opacity:.95;
+  animation:gh-antique-spin 60s linear infinite;
+}
+.gh .logo b{
+  font-family:'Noto Serif Georgian',serif;font-weight:800;letter-spacing:.26em;
+  background:linear-gradient(90deg,var(--gold-deep),var(--gold-hi),var(--gold-deep));
+  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.gh .logo span{font-family:'Noto Serif Georgian',serif;font-style:normal;letter-spacing:.16em}
+.gh .nav-links button{font-family:'Noto Serif Georgian',serif;letter-spacing:.04em}
+.gh .nav-links button.active,
+.gh[data-theme="light"] .nav-links button.active{color:var(--cinnabar)}
+.gh .nav-indicator{height:3px;background:var(--grad);box-shadow:none;border-radius:0}
+
+.gh .pill-btn{border-radius:3px;font-family:'Noto Serif Georgian',serif;border-color:var(--border)}
+.gh .pill-btn:hover{border-color:var(--gold);color:var(--gold);box-shadow:none}
+.gh .burger span{background:var(--gold)}
+.gh .mobile-menu{background:rgba(18,12,7,.98) var(--fibers)}
+.gh[data-theme="light"] .mobile-menu{background:rgba(239,226,196,.98) var(--fibers)}
+.gh .progress{height:3px;background:var(--grad);box-shadow:none}
+
+/* ---------- buttons: wax seal & engraved ---------- */
+.gh .btn{
+  border-radius:3px;font-family:'Noto Serif Georgian',serif;font-weight:600;letter-spacing:.08em;
+}
+.gh .btn-gold{
+  color:#f6e7c4;
+  background:
+    radial-gradient(120% 140% at 30% 20%,rgba(255,255,255,.14),transparent 50%),
+    linear-gradient(180deg,var(--cinnabar),var(--cinnabar-deep));
+  border:1px solid var(--gold);
+  box-shadow:0 0 0 3px rgba(0,0,0,.18),0 0 0 4px var(--gold-deep),0 12px 26px rgba(80,20,10,.35);
+  text-shadow:0 1px 0 rgba(0,0,0,.35);
+}
+.gh .btn-gold:hover{
+  background:
+    radial-gradient(120% 140% at 30% 20%,rgba(255,255,255,.2),transparent 50%),
+    linear-gradient(180deg,#b34a33,var(--cinnabar));
+  box-shadow:0 0 0 3px rgba(0,0,0,.18),0 0 0 4px var(--gold),0 16px 32px rgba(80,20,10,.42);
+}
+.gh .btn-ghost{
+  border:1px solid rgba(236,208,143,.7);color:#f3e5c3;background:rgba(20,13,6,.25);
+  box-shadow:inset 0 0 0 3px rgba(20,13,6,.25),inset 0 0 0 4px rgba(236,208,143,.35);
+}
+.gh .btn-ghost:hover{border-color:var(--gold-hi);color:var(--gold-hi);background:rgba(20,13,6,.45)}
+.gh .btn-line{border-color:var(--border);box-shadow:inset 0 0 0 3px var(--bg),inset 0 0 0 4px var(--border-soft)}
+.gh .btn-line:hover{border-color:var(--gold);color:var(--gold);background:rgba(212,173,98,.08)}
+
+/* ---------- photographs: aged prints ---------- */
+.gh .region-card img,
+.gh .kx-item img,
+.gh .mo-tile img,
+.gh .arch img,
+.gh .art-card img,
+.gh .arch-item img,
+.gh .spot-photo img,
+.gh .ptl-photo img,
+.gh .htl-photo img,
+.gh .cx-photo img,
+.gh .nx-photo img,
+.gh .foot-tile img,
+.gh .tp-day-photo img{
+  filter:sepia(.42) saturate(.78) contrast(1.06) brightness(.96);
+  transition:filter .8s ease,transform 1.2s ease;
+}
+.gh .region-card:hover img,
+.gh .kx-item:hover img,
+.gh .kx-item:focus-visible img,
+.gh .mo-tile:hover img,
+.gh .arch:hover img,
+.gh .art-card:hover img,
+.gh .arch-item:hover img,
+.gh .spot-photo:hover img,
+.gh .ptl-card:hover img,
+.gh .htl-item:hover img,
+.gh .cx-card:hover img,
+.gh .nx-card:hover img,
+.gh .foot-tile:hover img,
+.gh .tp-day:hover img{filter:sepia(.08) saturate(1) contrast(1.04)}
+
+.gh .hero-bg img,
+.gh .page-hero img,
+.gh .foot-bg img{filter:sepia(.5) saturate(.7) contrast(1.08) brightness(.9)}
+
+/* ---------- framed plates: double rule + corner fleurons ---------- */
+.gh .region-card,
+.gh .kx-item,
+.gh .mo-tile,
+.gh .art-card,
+.gh .arch-item,
+.gh .ptl-card,
+.gh .cx-inner,
+.gh .nx-card,
+.gh .foot-tile,
+.gh .bento-tile,
+.gh .stat,
+.gh .tp-day,
+.gh .spot-photo{
+  border-radius:6px !important;
+}
+.gh .region-card,
+.gh .mo-tile,
+.gh .kx-item,
+.gh .art-card,
+.gh .arch-item,
+.gh .ptl-card,
+.gh .cx-inner,
+.gh .nx-card,
+.gh .bento-tile,
+.gh .stat{
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 0 0 5px var(--bg),
+    0 0 0 6px var(--border-soft),
+    0 18px 38px rgba(0,0,0,.28);
+}
+.gh .sec-alt .region-card,
+.gh .sec-alt .mo-tile,
+.gh .sec-alt .art-card,
+.gh .sec-alt .arch-item,
+.gh .sec-alt .ptl-card,
+.gh .sec-alt .bento-tile,
+.gh .sec-alt .stat{
+  box-shadow:0 0 0 1px var(--border),0 0 0 5px var(--bg-2),0 0 0 6px var(--border-soft),0 18px 38px rgba(0,0,0,.28);
+}
+.gh .region-card:hover,
+.gh .mo-tile:hover,
+.gh .art-card:hover,
+.gh .arch-item:hover,
+.gh .ptl-card:hover,
+.gh .nx-card:hover,
+.gh .stat:hover{
+  box-shadow:0 0 0 1px var(--gold),0 0 0 5px var(--bg),0 0 0 6px var(--gold-deep),0 26px 50px rgba(0,0,0,.36);
+}
+
+/* inner gilt hairline on image plates */
+.gh .region-card .veil,
+.gh .kx-veil{box-shadow:inset 0 0 0 10px transparent,inset 0 0 0 11px rgba(236,208,143,.35)}
+.gh .region-card .veil{background:linear-gradient(180deg,rgba(30,18,6,.05) 35%,rgba(22,13,5,.88) 100%)}
+.gh .kx-veil{background:linear-gradient(180deg,rgba(30,18,6,.02) 30%,rgba(22,13,5,.9) 100%) !important}
+
+/* surfaces on text cards = parchment leaves */
+.gh .art-card,
+.gh .arch-item,
+.gh .ptl-card,
+.gh .stat,
+.gh .bento-tile,
+.gh .kutkhe-bar{background-color:var(--card);background-image:var(--fibers)}
+
+/* numerals in old-style */
+.gh .kx-num,
+.gh .ptl-num,
+.gh .htl-num,
+.gh .cx-num,
+.gh .nx-num,
+.gh .region-card .num,
+.gh .bento-num,
+.gh .stat b{font-family:'Cormorant Garamond','Noto Serif Georgian',serif;font-weight:700;font-style:italic}
+.gh .stat b{
+  font-size:46px;
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold-deep));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.gh .stat::before{height:2px;background:var(--grad)}
+
+/* tags / chips → stamped labels */
+.gh .tag,
+.gh .kx-place,
+.gh .cx-region,
+.gh .spot-badge,
+.gh .arch-item .type,
+.gh .mo-cat,
+.gh .filter-btn,
+.gh .bm-row span{
+  border-radius:2px !important;font-family:'Noto Serif Georgian',serif;letter-spacing:.08em;
+}
+.gh .arch-item .type,
+.gh .arch-item:nth-child(3n+2) .type,
+.gh .arch-item:nth-child(3n) .type,
+.gh .cx-region{background:rgba(142,47,34,.88);color:#f6e7c4;border:1px solid rgba(236,208,143,.5)}
+.gh .tag{color:var(--cinnabar);border-color:var(--border)}
+.gh .tag.fact{color:var(--leaf);border-color:rgba(127,154,106,.5)}
+.gh .tag.oral{color:var(--gold-deep);border-color:rgba(160,122,53,.5)}
+.gh[data-theme="dark"] .tag.oral{color:var(--gold)}
+.gh .kx-more{
+  border-radius:3px;background:linear-gradient(180deg,var(--cinnabar),var(--cinnabar-deep));
+  border:1px solid var(--gold);font-family:'Noto Serif Georgian',serif;letter-spacing:.06em;color:#f6e7c4;
+}
+.gh .kx-progress button{border-radius:0;height:3px}
+.gh .filter-btn:hover,.gh .filter-btn.active{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- hero: an engraved frontispiece ---------- */
+.gh .hero-v2 .hero-veil{
+  background:
+    linear-gradient(90deg,rgba(18,10,3,.9) 0%,rgba(28,16,6,.68) 42%,rgba(28,16,6,.36) 100%),
+    linear-gradient(180deg,transparent 68%,var(--bg) 100%);
+}
+.gh .hero-ornament{
+  opacity:.12;mask-image:linear-gradient(90deg,#000 10%,transparent 75%);
+  background-image:var(--rosette);background-size:120px 120px;background-repeat:repeat;
+}
+.gh .hero-v2 h1{text-shadow:0 2px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.45);color:#f4e6c6}
+.gh .hero p.sub{color:#e6d6b2;font-family:'Noto Serif Georgian',serif}
+.gh .hero-v2 .eyebrow{color:var(--gold-hi)}
+/* gilt frame around the copy */
+.gh .hero-copy{position:relative;padding:34px 36px;border:1px solid rgba(236,208,143,.35);
+  box-shadow:inset 0 0 0 6px rgba(18,10,3,.2),inset 0 0 0 7px rgba(236,208,143,.18)}
+.gh .hero-copy::before,
+.gh .hero-copy::after{
+  content:"";position:absolute;width:56px;height:56px;pointer-events:none;
+  background:var(--rosette) center/contain no-repeat;opacity:.9;
+}
+.gh .hero-copy::before{top:-28px;left:-28px}
+.gh .hero-copy::after{bottom:-28px;right:-28px}
+.gh .hero-stats{border-top:1px solid rgba(236,208,143,.3);padding-top:18px}
+.gh .hero-stats dt,.gh .hero-stats b{font-family:'Cormorant Garamond','Noto Serif Georgian',serif;font-style:italic}
+
+.gh .arch{
+  border:1px solid rgba(236,208,143,.6) !important;
+  box-shadow:0 0 0 6px rgba(20,12,5,.55),0 0 0 7px rgba(236,208,143,.45),0 28px 60px rgba(0,0,0,.55) !important;
+}
+.gh .arch-cap{
+  border-radius:2px;background:rgba(239,226,196,.92) var(--fibers);color:#4a3418;
+  border:1px solid rgba(126,90,28,.5);backdrop-filter:none;
+}
+.gh .arch-cap b{color:#2a1d10}
+.gh .scroll-mouse{border-color:rgba(236,208,143,.6)}
+.gh .scroll-mouse i{background:var(--gold-hi)}
+
+/* page heroes (inner views) */
+.gh .page-hero::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:18px;z-index:3;
+  background:var(--rule) center/240px 18px no-repeat;opacity:.9;
+}
+
+/* ---------- ticker: a scribe's ribbon ---------- */
+.gh .ticker{
+  background:var(--bg-3) var(--fibers);
+  border-block:1px solid var(--border);
+  box-shadow:inset 0 4px 0 -3px var(--border),inset 0 -4px 0 -3px var(--border);
+}
+.gh .ticker span{font-family:'Noto Serif Georgian',serif;font-style:normal}
+.gh .ticker span::after,
+.gh .ticker span:nth-child(3n+2)::after,
+.gh .ticker span:nth-child(3n)::after{content:"❦";color:var(--cinnabar)}
+
+/* ---------- timelines ---------- */
+.gh .timeline::before,
+.gh .ptl-rail::before{background:linear-gradient(180deg,var(--gold),var(--gold-deep) 60%,transparent)}
+.gh .ptl-rail li i,
+.gh .htl-dot{
+  border-radius:0 !important;transform:rotate(45deg);
+  background:var(--bg) !important;border:2px solid var(--gold) !important;box-shadow:0 0 0 4px rgba(212,173,98,.15) !important;
+}
+.gh .tl-item .year,
+.gh .htl-year,
+.gh .ptl-body .year{font-family:'Cormorant Garamond','Noto Serif Georgian',serif;font-style:italic;font-weight:700;color:var(--cinnabar)}
+
+/* ---------- bento & map tile ---------- */
+.gh .bento-tile::after{border-radius:inherit}
+.gh .bm-outline{stroke:var(--gold) !important}
+.gh .bm-inner{stroke:var(--border) !important}
+.gh .bm-dot{fill:var(--cinnabar) !important}
+.gh .bento-icons span,.gh .spot-topic .ic{border-radius:3px !important}
+.gh .bento-switch,.gh .bento-switch::before{border-radius:3px !important}
+
+/* ---------- region picker strip ---------- */
+.gh .kutkhe-bar{border-radius:4px;box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--border-soft)}
+.gh .kt-tile{border-radius:3px !important}
+
+/* ---------- full-page transitions keep the square-cut leaf ---------- */
+.gh .fp > [data-fx][data-fp="next"],
+.gh .fp > [data-out][data-fp="prev"]{border-radius:4px !important}
+
+/* ---------- footer: leather binding ---------- */
+.gh .foot,
+.gh .fp > footer.foot{background:#0f0a05}
+.gh .foot{border-top:1px solid var(--gold-deep);box-shadow:inset 0 6px 0 -5px var(--gold-deep)}
+.gh .foot-bg::after{
+  background:
+    linear-gradient(180deg,rgba(20,12,4,.7),rgba(15,9,3,.84) 45%,rgba(10,6,2,.96)),
+    var(--fibers);
+}
+.gh .foot-chip,.gh .foot-pill{border-radius:3px !important;border-color:rgba(236,208,143,.35) !important}
+.gh .foot-title,.gh .foot-lead{font-family:'Noto Serif Georgian',serif}
+
+/* ---------- lightbox ---------- */
+.gh .lightbox img{border-radius:2px;box-shadow:0 0 0 8px #efe2c4,0 0 0 9px #a07a35,0 30px 90px rgba(0,0,0,.6)}
+
+/* ---------- selection & scrollbars ---------- */
+.gh ::selection{background:var(--cinnabar);color:#f6e7c4}
+
+@keyframes gh-antique-spin{to{transform:rotate(360deg)}}
+
+@media (max-width:760px){
+  .gh .hero-copy{padding:22px 18px}
+  .gh .hero-copy::before,.gh .hero-copy::after{width:38px;height:38px}
+  .gh .hero-copy::before{top:-18px;left:-10px}
+  .gh .hero-copy::after{bottom:-18px;right:-10px}
+  .gh .sec-head.in h2::after{width:180px;background-size:180px 14px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .gh .logo::before{animation:none}
+}

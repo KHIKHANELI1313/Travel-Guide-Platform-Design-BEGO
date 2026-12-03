@@ -117,9 +117,9 @@ export default function GeorgiaRegionDetailPage({
         </button>
         <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 pb-8 sm:pb-10 pt-20 sm:pt-24 w-full">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-3">
-            <button onClick={onNavigateHome} className="text-white/60 text-sm hover:text-white cursor-pointer">Home</button>
+            <button onClick={onNavigateHome} className="text-white/60 text-sm hover:text-white cursor-pointer">მთავარი</button>
             <ChevronRight className="w-4 h-4 text-white/40 shrink-0" />
-            <button onClick={onNavigateCountry} className="text-white/60 text-sm hover:text-white cursor-pointer">Georgia</button>
+            <button onClick={onNavigateCountry} className="text-white/60 text-sm hover:text-white cursor-pointer">საქართველო</button>
             <ChevronRight className="w-4 h-4 text-white/40 shrink-0" />
             <span className="text-white/60 text-sm truncate">{region.name}</span>
           </div>
@@ -127,7 +127,7 @@ export default function GeorgiaRegionDetailPage({
             <MapPin className="h-4 w-4" />
             {region.name} · {region.nameEn}
           </div>
-          <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-white break-words">{region.landmark}</h1>
+          <h1 className="font-heading text-3xl sm:text-5xl font-extrabold text-white break-words max-w-3xl leading-tight drop-shadow-lg">{region.landmark}</h1>
         </div>
       </section>
 
@@ -155,15 +155,15 @@ export default function GeorgiaRegionDetailPage({
 
           <button
             onClick={onNavigateCountry}
-            className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 bg-forest-900 text-white rounded-xl text-sm font-semibold hover:bg-forest-900 transition-colors cursor-pointer"
+            className="mt-8 inline-flex items-center gap-2 px-5 py-2.5 bg-forest-900 text-white rounded-xl text-sm font-semibold hover:bg-forest-700 transition-colors cursor-pointer"
           >
             დაბრუნება საქართველოს გვერდზე <ChevronRight className="w-4 h-4" />
           </button>
         </div>
 
-        <div>
+        <aside className="lg:sticky lg:top-24 lg:self-start">
           <h3 className="font-heading text-sm font-semibold uppercase tracking-wider text-ink-mute mb-4">სხვა კუთხეები</h3>
-          <div className="space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto lg:pr-1">
             {others.map((r) => (
               <button
                 key={r.id}
@@ -180,7 +180,7 @@ export default function GeorgiaRegionDetailPage({
               </button>
             ))}
           </div>
-        </div>
+        </aside>
       </div>
     </div>
   )
