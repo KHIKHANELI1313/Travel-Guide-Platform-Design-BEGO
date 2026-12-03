@@ -14,9 +14,6 @@ import {
 } from "lucide-react"
 import HomeGlobe from "./components/HomeGlobe"
 import CurrencyConverterModal from "./components/CurrencyConverterModal"
-import GeorgiaRegionsMap from "./components/GeorgiaRegionsMap"
-import GeorgiaRegionDetailPage from "./components/GeorgiaRegionDetailPage"
-import GeorgianHeritagePage, { type View as HeritageView } from "./components/GeorgianHeritagePage"
 import CityPicker from "./components/CityPicker"
 import CatalogCityPicker from "./components/CatalogCityPicker"
 import RegionPicker from "./components/RegionPicker"
@@ -24,6 +21,7 @@ import DateRangeSearch from "./components/date-range/DateRangeSearch"
 import TripPricingPanel from "./components/pricing/TripPricingPanel"
 import CountryHistory from "./components/CountryHistory"
 import CountryCulture from "./components/CountryCulture"
+import GeorgiaPage from "./components/GeorgiaPage"
 import TravelWordPlatform from "./travelword/TravelWordPlatform"
 import AuthPage from "./components/auth/AuthPage"
 import { hasPricingCatalog } from "./data/destinations/catalog"
@@ -55,7 +53,6 @@ type Page =
   | "home"
   | "countries"
   | "country-detail"
-  | "region-detail"
   | "hotels"
   | "restaurants"
   | "transport"
@@ -1489,10 +1486,6 @@ function CountryDetailPage({
         </div>
       </section>
 
-      {country.iso2 === "ge" && (
-        <GeorgiaRegionsMap onSelectRegion={(id) => onNavigate("region-detail", id)} />
-      )}
-
       <div className="bg-cream border-b border-sand-100 sticky top-16 sm:top-20 z-30 mt-6">
         <div className="max-w-[1440px] mx-auto px-2 sm:px-4 lg:px-10">
           <div className="flex flex-nowrap gap-1 overflow-x-auto overscroll-x-contain py-1 [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -2507,10 +2500,6 @@ function IntroSplash({ onDone }: { onDone: () => void }) {
 export default function App() {
   const [page, setPage] = useState<Page>("home")
   const [selectedCountry, setSelectedCountry] = useState("Japan")
-  const [selectedRegionId, setSelectedRegionId] = useState("svaneti")
-  // which Georgia heritage view a region page was opened from, so its back button returns there
-  const [regionFrom, setRegionFrom] = useState<HeritageView>("home")
-  const [heritageView, setHeritageView] = useState<HeritageView>("home")
   const [categoryFilter, setCategoryFilter] = useState<string | null>(null)
   const [countryDetailTab, setCountryDetailTab] = useState<string | null>(null)
   const [showIntro, setShowIntro] = useState(
@@ -2519,27 +2508,20 @@ export default function App() {
 
   const navigate: NavigateFn = (p, param, tab) => {
     if (p === "countries") setCategoryFilter(param ?? null)
-    else if (param && p === "region-detail") setSelectedRegionId(param)
     else if (param) setSelectedCountry(param)
     if (p === "country-detail") setCountryDetailTab(tab ?? null)
-    if (p !== "region-detail") setRegionFrom("home")
-    setHeritageView("home")
     setPage(p)
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
-  // Georgia gets its own full-page heritage atlas with its own nav and footer
-  const isGeorgiaHeritage = page === "country-detail" && selectedCountry === "Georgia"
+  // Georgia has its own page design, with its own nav and footer
+  const isGeorgia = page === "country-detail" && selectedCountry === "Georgia"
   // the trip planner and the login page have their own nav
-  const showHeader = page !== "admin" && page !== "trip-planner" && page !== "profile" && !isGeorgiaHeritage
+  const showHeader = page !== "admin" && page !== "trip-planner" && page !== "profile" && !isGeorgia
   // the trip planner has its own TravelWord footer; the login page is a single screen
-  const showFooter = !["admin", "ai-assistant", "map", "trip-planner", "profile"].includes(page) && !isGeorgiaHeritage
+  const showFooter = !["admin", "ai-assistant", "map", "trip-planner", "profile"].includes(page) && !isGeorgia
   const contentPad = showHeader && page !== "home"
-  const pageKey = isGeorgiaHeritage
-    ? "georgia-heritage"
-    : page === "region-detail" ? `${page}-${selectedRegionId}`
-    : page === "country-detail" ? `${page}-${selectedCountry}`
-    : page
+  const pageKey = page === "country-detail" ? `${page}-${selectedCountry}` : page
 
   // headings, text and photos of every page animate in as they appear
   const pageRef = useRef<HTMLDivElement>(null)
@@ -2553,37 +2535,22 @@ export default function App() {
         {showHeader && <Header currentPage={page} onNavigate={navigate} />}
 
         {/* page-change animation: a bar sweeps across the top and the new page fades/rises in.
-            The Georgia atlas and the trip planner only fade here — they have their own fixed nav, which a
+            The trip planner only fades here — it has its own fixed nav, which a
             leftover transform from the rise animation would pin to the page instead of the viewport. */}
         <div key={`bar-${pageKey}`} className="route-bar" aria-hidden="true" />
-        <div key={pageKey} ref={pageRef} className={`${contentPad ? "pt-20 " : ""}${isGeorgiaHeritage || page === "trip-planner" ? "page-enter-fade" : "page-enter"}`}>
+        <div key={pageKey} ref={pageRef} className={`${contentPad ? "pt-20 " : ""}${page === "trip-planner" || isGeorgia ? "page-enter-fade" : "page-enter"}`}>
           {page === "home" && <HomePage onNavigate={navigate} />}
           {page === "countries" && <CountriesPage onNavigate={navigate} initialCategory={categoryFilter} />}
-          {isGeorgiaHeritage && (
-            <GeorgianHeritagePage
-              onBack={() => navigate("home")}
-              onSelectRegion={(id, fromView) => {
-                navigate("region-detail", id)
-                setRegionFrom(fromView)
-              }}
+          {isGeorgia && (
+            <GeorgiaPage
+              onHome={() => navigate("home")}
+              onCountries={() => navigate("countries")}
+              onHotels={() => navigate("hotels")}
               onPlanTrip={() => navigate("trip-planner")}
-              initialView={heritageView}
             />
           )}
-          {page === "country-detail" && !isGeorgiaHeritage && (
+          {page === "country-detail" && !isGeorgia && (
             <CountryDetailPage onNavigate={navigate} selectedCountry={selectedCountry} initialTab={countryDetailTab} />
-          )}
-          {page === "region-detail" && (
-            <GeorgiaRegionDetailPage
-              regionId={selectedRegionId}
-              onNavigateHome={() => navigate("home")}
-              onNavigateCountry={() => navigate("country-detail", "Georgia")}
-              onSelectRegion={(id) => navigate("region-detail", id)}
-              onBack={() => {
-                navigate("country-detail", "Georgia")
-                setHeritageView(regionFrom)
-              }}
-            />
           )}
           {page === "hotels" && <HotelsPage onNavigate={navigate} />}
           {page === "transport" && <TransportPage />}
@@ -2594,7 +2561,7 @@ export default function App() {
           {page === "ai-assistant" && <AIAssistantPage />}
           {page === "gallery" && <GalleryPage />}
           {page === "profile" && (
-            <AuthPage onGo={(to) => (to === "georgia" ? navigate("country-detail", "Georgia") : navigate(to))} />
+            <AuthPage onGo={(to) => navigate(to)} />
           )}
           {page === "admin" && <AdminPage onNavigate={navigate} />}
           {page === "restaurants" && <FoodPage onNavigate={navigate} />}

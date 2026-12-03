@@ -5,7 +5,7 @@ import "./auth.css"
 // browser's storage (the password as a salted SHA-256 hash) and nothing is sent anywhere. The storage keys
 // (tw-users, tw-session, tw-wish, tw-cmp) are the ones the rest of TravelWorld uses.
 
-export type AuthLink = "home" | "hotels" | "georgia" | "map" | "admin"
+export type AuthLink = "home" | "hotels" | "map" | "admin"
 
 type User = { name: string; email: string; salt: string; hash: string; created: number }
 type Session = { name: string; email: string; since: number }
@@ -142,7 +142,7 @@ function Profile({ session, onGo, onLogout }: { session: Session; onGo: (to: Aut
   const days = Math.max(1, Math.ceil((Date.now() - (session.since || Date.now())) / 864e5))
   const stats: Array<[number, string]> = [[count("tw-wish"), "რჩეული"], [count("tw-cmp"), "შედარებაში"], [days, "დღე ჩვენთან"]]
   const links: Array<[AuthLink, string]> = [
-    ["hotels", "სასტუმროები"], ["georgia", "საქართველოს კუთხეები"], ["map", "მსოფლიოს რუკა"], ["admin", "ადმინისტრატორის პანელი"],
+    ["hotels", "სასტუმროები"], ["map", "მსოფლიოს რუკა"], ["admin", "ადმინისტრატორის პანელი"],
   ]
   return (
     <div className={`text-center animate-[auth-up_0.6s_cubic-bezier(0.2,0.7,0.2,1)]`}>

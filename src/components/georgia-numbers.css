@@ -1,0 +1,79 @@
+/* "Georgia in numbers" bento (GeorgiaNumbers), in green (#38A12B) */
+.gn { --deep: #236b1b; --accent: #38a12b; --soft: rgb(255 255 255 / 0.2); background: #38a12b; }
+.gn-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 18px; }
+.gn-tile {
+  --gx: 50%; --gy: 50%;
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 200px; padding: 26px;
+  border-radius: 22px; overflow: hidden; isolation: isolate; color: #fff;
+  background: linear-gradient(160deg, #2f8a24, var(--deep)); border: 1px solid var(--soft);
+  transition: transform .4s, box-shadow .4s;
+}
+.gn-tile::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(360px circle at var(--gx) var(--gy), rgb(255 255 255 / 0.18), transparent 60%);
+}
+.gn-tile:hover { transform: translateY(-4px); box-shadow: 0 24px 50px rgb(0 0 0 / 0.25); }
+.gn-tile:hover::before { opacity: 1; }
+.gn-num b {
+  display: block; font-family: 'Noto Serif Georgian', serif; font-weight: 700; line-height: 1; font-size: clamp(46px, 5vw, 72px);
+  background: linear-gradient(90deg, #ffffff, #c9efbd, #ffffff); background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: gn-shimmer 6s linear infinite;
+}
+.t-lang .gn-num b { font-size: clamp(36px, 3.6vw, 52px); }
+@keyframes gn-shimmer { to { background-position: 200% 0; } }
+.gn-label { margin-top: 8px; font-size: 15px; font-weight: 600; }
+.gn-note { margin-top: 8px; max-width: 38ch; font-size: 13.5px; line-height: 1.6; color: rgb(255 255 255 / 0.65); }
+
+/* map tile: Georgia draws itself, region points pulse */
+.t-map { grid-row: span 2; min-height: 420px; }
+.gn-map { position: absolute; inset: 18px 18px auto; width: calc(100% - 36px); height: auto; z-index: -1; }
+.gn-outline { fill: rgb(255 255 255 / 0.08); stroke: #fff; stroke-opacity: .8; stroke-width: 2.4; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.gn-inner { fill: none; stroke: #fff; stroke-opacity: .3; stroke-width: 1.1; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.gn.in .gn-outline { animation: gn-draw 2.4s cubic-bezier(.45,0,.2,1) .2s forwards; }
+.gn.in .gn-inner { animation: gn-draw 2.6s ease .9s forwards; }
+@keyframes gn-draw { to { stroke-dashoffset: 0; } }
+.gn-dot { fill: #fff; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.gn-dot:nth-of-type(2n) { fill: #c9efbd; }
+.gn.in .gn-dot { animation: gn-dot-in .5s cubic-bezier(.3,1.6,.5,1) forwards, gn-pulse 2.4s ease-in-out infinite; }
+@keyframes gn-dot-in { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+@keyframes gn-pulse { 0%, 100% { r: 7; } 50% { r: 10; } }
+
+/* regions tile: two rows of names drifting in opposite directions */
+.t-regions { grid-column: span 2; min-height: 250px; }
+.gn-marquee { position: absolute; inset: 22px 0 auto; display: flex; flex-direction: column; gap: 10px; z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.gn-row { display: flex; gap: 10px; width: max-content; animation: gn-marquee 38s linear infinite; }
+.gn-row.rev { animation-direction: reverse; animation-duration: 46s; }
+.gn-row span { padding: 7px 14px; border-radius: 999px; font-size: 13px; white-space: nowrap; color: rgb(255 255 255 / 0.7);
+  border: 1px solid var(--soft); background: rgb(255 255 255 / 0.05); }
+@keyframes gn-marquee { to { transform: translateX(-50%); } }
+
+/* traditions tile: icons pop in */
+.gn-icons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.gn-icons span { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font-size: 19px;
+  background: rgb(255 255 255 / 0.06); border: 1px solid var(--soft); opacity: 0; transform: scale(.4) rotate(-20deg); }
+.gn.in .gn-icons span { animation: gn-pop .55s cubic-bezier(.3,1.6,.5,1) forwards; }
+@keyframes gn-pop { to { opacity: 1; transform: none; } }
+
+/* language tile: a real switch for this section */
+.gn-switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; width: 150px; height: 44px; margin-top: 16px;
+  border-radius: 999px; border: 1px solid var(--soft); background: rgb(255 255 255 / 0.05); cursor: pointer; }
+.gn-switch b { position: relative; z-index: 1; font-size: 13px; color: rgb(255 255 255 / 0.6); transition: color .35s; }
+.gn-switch .knob { position: absolute; top: 3px; left: 3px; width: calc(50% - 3px); height: 36px; border-radius: 999px; background: var(--accent);
+  transition: transform .45s cubic-bezier(.3,1.4,.5,1); }
+.gn-switch.en .knob { transform: translateX(100%); }
+.gn-switch:not(.en) b:first-of-type, .gn-switch.en b:last-of-type { color: #fff; }
+
+@media (max-width: 980px) {
+  .gn-grid { grid-template-columns: 1fr 1fr; }
+  .t-map { grid-column: span 2; grid-row: auto; min-height: 340px; }
+}
+@media (max-width: 560px) {
+  .gn-grid { grid-template-columns: 1fr; }
+  .t-map, .t-regions { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gn-outline, .gn-inner { stroke-dashoffset: 0; animation: none !important; }
+  .gn-dot, .gn-icons span { opacity: 1; transform: none; animation: none !important; }
+  .gn-row, .gn-num b { animation: none; }
+}

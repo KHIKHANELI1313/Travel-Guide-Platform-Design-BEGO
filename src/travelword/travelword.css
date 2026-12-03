@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@400;600;700&display=swap');
 /* TravelWord Georgia experience — tokens and the few styles Tailwind utilities can't express cleanly */
 .tw {
   --tw-blue: #1769ff;

@@ -15,7 +15,7 @@ import "./travelword.css"
 
 // TravelWord Georgia — regions: the regions map with each region's services, the region guide and the platform's rules
 // (the trip-planner page).
-// Noto Sans Georgian is loaded by georgian-heritage.css.
+// Noto Sans Georgian is loaded by travelword.css.
 
 type Category = "stay" | "food" | "transport" | "tours" | "attractions" | "activities"
 
