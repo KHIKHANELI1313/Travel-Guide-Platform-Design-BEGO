@@ -1,0 +1,170 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  min-height: 100%;
+  background: #0f1419;
+  color: #f5f0e6;
+  font-family: 'Noto Sans Georgian', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  position: relative;
+  overflow-x: hidden;
+  padding: 120px 8% 80px;
+}
+
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.08);
+  filter: saturate(0.85);
+}
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(10, 8, 6, 0.92) 0%, rgba(15, 20, 25, 0.88) 45%, rgba(10, 8, 6, 0.96) 100%);
+}
+
+.back-link {
+  position: fixed;
+  top: 32px;
+  left: 32px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Noto Sans Georgian', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.08rem;
+  color: rgba(245, 240, 230, 0.7);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.back-link svg { width: 16px; height: 16px; transition: transform 0.3s ease; }
+.back-link:hover { color: #d4af37; }
+.back-link:hover svg { transform: translateX(-3px); }
+.back-link:focus-visible { outline: 2px solid #d4af37; outline-offset: 4px; }
+
+.map-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+.brand-icon { width: 28px; height: 28px; filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5)); }
+.brand span {
+  font-family: 'Noto Serif Georgian', serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.1rem;
+  color: rgba(245, 240, 230, 0.75);
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: 'Noto Serif Georgian', serif;
+  font-weight: 900;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  letter-spacing: 0.03em;
+  background: linear-gradient(135deg, #d4af37 0%, #f5f0e6 60%, #c9a961 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.accent-line {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  margin: 18px auto;
+}
+.map-sub {
+  font-size: 0.85rem;
+  color: rgba(245, 240, 230, 0.6);
+  margin-bottom: 50px;
+}
+
+.map-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  text-align: left;
+}
+.map-card {
+  position: relative;
+  padding: 26px 22px;
+  background: rgba(20, 25, 35, 0.55);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: 4px;
+  text-decoration: none;
+  color: inherit;
+  backdrop-filter: blur(10px);
+  transition: transform 0.4s ease, border-color 0.4s ease, background 0.4s ease;
+  overflow: hidden;
+}
+.map-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, #d4af37, transparent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s ease;
+}
+.map-card:hover, .map-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: rgba(212, 175, 55, 0.5);
+  background: rgba(30, 35, 45, 0.7);
+}
+.map-card:hover::before, .map-card:focus-visible::before { transform: scaleX(1); }
+.map-card:focus-visible { outline: 2px solid #d4af37; outline-offset: 3px; }
+
+.map-num {
+  display: block;
+  font-family: 'Noto Serif Georgian', serif;
+  font-weight: 900;
+  font-size: 1.6rem;
+  color: rgba(212, 175, 55, 0.3);
+  margin-bottom: 10px;
+  font-variant-numeric: tabular-nums;
+}
+.map-card h3 {
+  font-family: 'Noto Serif Georgian', serif;
+  font-weight: 900;
+  font-size: 1.1rem;
+  color: #d4af37;
+  margin-bottom: 8px;
+}
+.map-card p {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: rgba(245, 240, 230, 0.7);
+}
+
+.map-footnote {
+  margin-top: 56px;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: rgba(212, 175, 55, 0.75);
+}
+
+@media (max-width: 900px) {
+  .map-grid { grid-template-columns: repeat(2, 1fr); }
+  body { padding: 100px 6% 60px; }
+}
+@media (max-width: 520px) {
+  .map-grid { grid-template-columns: 1fr; }
+  .back-link { top: 20px; left: 20px; }
+}

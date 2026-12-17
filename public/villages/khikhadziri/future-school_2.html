@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ხიხანის ციხე — XI-XIII საუკუნეების ციხე-სიმაგრე აჭარაში, ხულოს მუნიციპალიტეტში. ისტორია, სასტუმროები, ლეგენდები და ვიზიტის ინფორმაცია.">
+<title>ხიხანის ციხე | Khikhani Fortress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@400;700;900&family=Noto+Sans+Georgian:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="future-school_2.css">
+</head>
+<body>
+
+<!-- ========== LOADING SCREEN ========== -->
+<div id="loader" role="status" aria-label="იტვირთება">
+  <div class="loader-castle" aria-hidden="true">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <path d="M 15 85 L 15 45 L 25 45 L 25 35 L 30 35 L 30 45 L 40 45 L 40 30 L 45 25 L 50 20 L 55 25 L 60 30 L 60 45 L 70 45 L 70 35 L 75 35 L 75 45 L 85 45 L 85 85 Z"
+            fill="none" stroke="#d4af37" stroke-width="1.5"/>
+      <path d="M 15 55 L 85 55" stroke="#d4af37" stroke-width="0.8" opacity="0.5"/>
+      <rect x="45" y="65" width="10" height="20" fill="none" stroke="#d4af37" stroke-width="1"/>
+      <circle cx="50" cy="15" r="2" fill="#d4af37"/>
+    </svg>
+  </div>
+  <div class="loader-title" aria-hidden="true">
+    <span>ხ</span><span>ი</span><span>ხ</span><span>ა</span><span>ნ</span><span>ი</span><span>ს</span><span> </span><span>ც</span><span>ი</span><span>ხ</span><span>ე</span>
+  </div>
+  <div class="loader-sub" aria-hidden="true">XI – XIII სს.</div>
+  <div class="loader-bar" aria-hidden="true"></div>
+</div>
+
+<!-- ========== TOP NAVIGATION ========== -->
+<header id="top-nav">
+  <button type="button" class="top-nav-brand" data-idx="0">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M 15 85 L 15 45 L 25 45 L 25 35 L 30 35 L 30 45 L 40 45 L 40 30 L 45 25 L 50 20 L 55 25 L 60 30 L 60 45 L 70 45 L 70 35 L 75 35 L 75 45 L 85 45 L 85 85 Z"
+            fill="none" stroke="#d4af37" stroke-width="1.5"/>
+      <rect x="45" y="65" width="10" height="20" fill="none" stroke="#d4af37" stroke-width="1"/>
+      <circle cx="50" cy="15" r="2" fill="#d4af37"/>
+    </svg>
+    <span>ხიხანის ციხე</span>
+  </button>
+  <nav class="top-nav-links" aria-label="გვერდის ნავიგაცია">
+    <button type="button" class="top-nav-link active" data-idx="0" aria-current="true">მთავარი</button>
+    <a class="top-nav-link" href="სოფლები/სოფლები.html">სოფლები</a>
+    <button type="button" class="top-nav-link" data-idx="1" aria-current="false">სასტუმროები</button>
+    <button type="button" class="top-nav-link" data-idx="2" aria-current="false">ლეგენდები</button>
+    <button type="button" class="top-nav-link" data-idx="3" aria-current="false">კულტურა</button>
+    <button type="button" class="top-nav-link" data-idx="4" aria-current="false">გალერეა</button>
+    <button type="button" class="top-nav-link" data-idx="5" aria-current="false">ვიზიტი</button>
+    <a class="top-nav-link nav-back" href="/#region=adjara" title="აჭარის გვერდზე დაბრუნება">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      უკან
+    </a>
+  </nav>
+  <button type="button" class="nav-toggle" aria-label="მენიუს გახსნა" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a href="login.html" class="login-btn">შესვლა</a>
+</header>
+
+<!-- ========== NAV DOTS ========== -->
+<nav id="nav-dots" aria-label="სექციების ნავიგაცია">
+  <button type="button" class="nav-dot active" data-idx="0" data-label="მთავარი" aria-label="მთავარი" aria-current="true"></button>
+  <button type="button" class="nav-dot" data-idx="1" data-label="სასტუმროები" aria-label="სასტუმროები" aria-current="false"></button>
+  <button type="button" class="nav-dot" data-idx="2" data-label="ლეგენდები" aria-label="ლეგენდები" aria-current="false"></button>
+  <button type="button" class="nav-dot" data-idx="3" data-label="კულტურა" aria-label="კულტურა" aria-current="false"></button>
+  <button type="button" class="nav-dot" data-idx="4" data-label="გალერეა" aria-label="გალერეა" aria-current="false"></button>
+  <button type="button" class="nav-dot" data-idx="5" data-label="ვიზიტი" aria-label="ვიზიტი" aria-current="false"></button>
+</nav>
+
+<!-- ========== SECTIONS WRAPPER ========== -->
+<div id="sections-wrapper">
+
+  <!-- === SECTION 1: HERO === -->
+  <section class="section active" id="hero">
+    <div class="parallax-layer" aria-hidden="true">
+      <div class="bg-layer" style="background-image: url('images/hero.avif');"></div>
+    </div>
+    <div class="bg-overlay" aria-hidden="true"></div>
+    <div class="content">
+      <div class="subtitle fade-item">აჭარა · მაღალმთიანი საქართველო</div>
+      <h1 class="fade-item">ხიხანის ციხე</h1>
+      <p class="fade-item" style="max-width: 700px; margin: 20px auto; font-size: 1.1rem;">შუა საუკუნეების ცის ცისარტყელა — მდინარე სხალთის სათავეებში, სადაც ისტორია ყოველ ქვაში ცოცხლობს.</p>
+      <div class="hero-meta fade-item">
+        <span>XI – XIII სს.</span>
+        <span>2236 მ · ზ.დ.</span>
+        <span>აბუსერისძეთა რეზიდენცია</span>
+      </div>
+    </div>
+    <button type="button" class="scroll-hint" aria-label="შემდეგ სექციაზე გადასვლა">
+      გადმოაცურე
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </section>
+
+  <!-- === SECTION 2: HOTELS === -->
+  <section class="section" id="hotels">
+    <div class="bg-layer" aria-hidden="true" style="background-image: url('images/architecture.avif');"></div>
+    <div class="bg-overlay" aria-hidden="true"></div>
+    <div class="content">
+      <h2 class="fade-item">სად გავჩერდე?</h2>
+      <div class="accent-line fade-item" aria-hidden="true"></div>
+      <p class="fade-item" style="max-width: 700px;">ხულოსა და მიმდებარე მთის სოფლებში სასტუმროები და საოჯახო სახლები გელოდებათ — ტრადიციული აჭარული სტუმართმოყვარეობა, მთის ხედები და ადგილობრივი სამზარეულო.</p>
+      <div class="grid-cards fade-item">
+        <div class="card">
+          <span class="card-icon" aria-hidden="true">🏰</span>
+          <h3>Khikhani Palace</h3>
+          <p>3-ვარსკვლავიანი სასტუმრო სოფელ ხიხაძირში, ციხის უშუალო სიახლოვეს — ბაღი, ადგილობრივი სამზარეულოს რესტორანი, უფასო Wi-Fi და პარკინგი.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon" aria-hidden="true">🏔</span>
+          <h3>Khulo Inn</h3>
+          <p>ბათუმი – ახალციხის საავტომობილო გზაზე, ხულოს ცენტრში — ტრადიციული აჭარული ოდა-სახლის სტილში, ქვითა და ხის იატაკით. 9 ოთახი, მთისა და ტყის ხედები, აჭარული სუფრა და ღვინო.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon" aria-hidden="true">⛺</span>
+          <h3>Glamping Tago</h3>
+          <p>სოფელ ტაგოში — კომფორტული საკემპინგო კარვები და კაფე-რესტორანი. სთავაზობს ხიხანის ციხემდე off-road ტურს (25–30 წუთი).</p>
+        </div>
+        <div class="card">
+          <span class="card-icon" aria-hidden="true">🏡</span>
+          <h3>საოჯახო სახლი „სურმანიძეები“</h3>
+          <p>სოფელ კინჩაურში — ციხესთან ყველაზე ახლოს მდებარე დასახლებაში. საოჯახო სტუმართმოყვარეობა, დაჯავშნა ტელეფონით.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === SECTION 3: LEGENDS === -->
+  <section class="section" id="legends">
+    <div class="bg-layer" aria-hidden="true" style="background-image: url('images/legends-visit.avif');"></div>
+    <div class="bg-overlay" aria-hidden="true" style="background: linear-gradient(180deg, rgba(20, 10, 15, 0.9) 0%, rgba(15, 20, 25, 0.75) 50%, rgba(20, 10, 15, 0.95) 100%);"></div>
+    <div class="content">
+      <h2 class="fade-item">თამარის ციხე</h2>
+      <div class="accent-line fade-item" aria-hidden="true"></div>
+      <p class="fade-item" style="max-width: 700px;">აჭარაში ძველ ძეგლებს ხალხი თამარ მეფეს მიაწერს. ხიხანის ციხე კი მისი სახელით სუნთქავს — ლეგენდები დღემდე ცოცხლობს მაღალმთიან სოფლებში.</p>
+      <div class="legend-cards">
+        <div class="legend fade-item">
+          <div class="legend-num" aria-hidden="true">01</div>
+          <h3>საიდუმლო გვირაბები</h3>
+          <p>სოფელ ბაკოში, ყვიახოს მაღაროდან, გვირაბი მიემართებოდა ზარზმის მონასტრამდე. ამ საიდუმლო გზით თამარ მეფე დადიოდა სხალთის ეკლესიაში სალოცავად.</p>
+        </div>
+        <div class="legend fade-item">
+          <div class="legend-num" aria-hidden="true">02</div>
+          <h3>მირზა სპარსი</h3>
+          <p>ლეგენდის თანახმად, თამარ მეფე ებრძოდა მირზა სპარსს. მტერს რომ არ ჩაჰბარებოდა, თავი მოიწამლა და ანდერძად დატოვა — მისი საფლავი ისე დაემალა, რომ მტერს ვერასოდეს ეპოვა.</p>
+        </div>
+        <div class="legend fade-item">
+          <div class="legend-num" aria-hidden="true">03</div>
+          <h3>გადმოსროლილი ქვა</h3>
+          <p>ხალხური თქმულებით, თამარ მეფემ ბრაზით გადმოისროლა ქვა, რომლითაც სუნელს ნაყავდა. ეს ქვა ჩაერჭო თხილვანას მიდამოებში — და დღემდე იქ დგას მოწმედ.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === SECTION 4: CULTURE === -->
+  <section class="section" id="culture">
+    <div class="bg-layer" aria-hidden="true" style="background-image: url('images/culture.avif');"></div>
+    <div class="bg-overlay" aria-hidden="true"></div>
+    <div class="content">
+      <h2 class="fade-item">ცოცხალი ტრადიცია</h2>
+      <div class="accent-line fade-item" aria-hidden="true"></div>
+      <p class="fade-item" style="max-width: 700px;">ხიხანის ციხის ქვემოთ დღემდე ცოცხლობს მაღალმთიანი აჭარის ადათ-წესები — ცეკვა, სიმღერა, ხელოვნება და სუფრა.</p>
+      <div class="culture-grid fade-item">
+        <div class="culture-card">
+          <span class="culture-icon" aria-hidden="true">💃</span>
+          <h3>აჭარული ცეკვა</h3>
+          <p>„აჭარული“ — ცოცხალი, სახუმარო, სასიყვარულო ცეკვა კაცისა და ქალის შორის, ტემპერამენტისა და კეთილშობილების სიმბოლო.</p>
+        </div>
+        <div class="culture-card">
+          <span class="culture-icon" aria-hidden="true">🎵</span>
+          <h3>გუდასტვირი და ჩონგური</h3>
+          <p>ტრადიციული აჭარული საკრავები. გუდასტვირის ჟღერადობა დღემდე ესმის მთის სოფლებში.</p>
+        </div>
+        <div class="culture-card">
+          <span class="culture-icon" aria-hidden="true">🍞</span>
+          <h3>აჭარული სამზარეულო</h3>
+          <p>აჭარული ხაჭაპური, ბორანო, სინორი, მალახტო, ჭიჭლი — მთის რძით და ერბოთი გაჟღენთილი გემოები.</p>
+        </div>
+        <div class="culture-card">
+          <span class="culture-icon" aria-hidden="true">🪡</span>
+          <h3>ხალხური ხელოვნება</h3>
+          <p>ხის კვეთა, ნაქარგები, თექა, ვერცხლის სამკაული — თაობიდან თაობას გადაცემული ხელობა.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === SECTION 5: GALLERY === -->
+  <section class="section" id="gallery">
+    <div class="bg-layer" aria-hidden="true" style="background-image: url('images/gallery-bg.avif'); opacity: 0.3;"></div>
+    <div class="bg-overlay" aria-hidden="true"></div>
+    <div class="content">
+      <h2 class="fade-item">ხედი მთის მწვერვალიდან</h2>
+      <div class="accent-line fade-item" aria-hidden="true"></div>
+      <div class="gallery fade-item">
+        <div class="gallery-item" style="background-image: url('images/hero.avif');">
+          <div class="caption">ღრუბლების ზემოთ · 2236 მ</div>
+        </div>
+        <div class="gallery-item" style="background-image: url('images/gallery-bg.avif');">
+          <div class="caption">კოშკის ნაშთი</div>
+        </div>
+        <div class="gallery-item" style="background-image: url('images/gallery-item3.avif');">
+          <div class="caption">კედლის დეტალი</div>
+        </div>
+        <div class="gallery-item" style="background-image: url('images/location-side.avif');">
+          <div class="caption">მთის ხედი</div>
+        </div>
+        <div class="gallery-item" style="background-image: url('images/history.avif');">
+          <div class="caption">კომპლექსის პანორამა</div>
+        </div>
+        <div class="gallery-item" style="background-image: url('images/gallery-item6.avif');">
+          <div class="caption">კლდის წვერზე</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === SECTION 6: VISIT === -->
+  <section class="section" id="visit">
+    <div class="bg-layer" aria-hidden="true" style="background-image: url('images/legends-visit.avif');"></div>
+    <div class="bg-overlay" aria-hidden="true"></div>
+    <div class="content">
+      <h2 class="fade-item">ეწვიე ხიხანს</h2>
+      <div class="accent-line fade-item" aria-hidden="true" style="margin: 20px auto;"></div>
+      <p class="fade-item" style="max-width: 700px; margin: 0 auto;">ციხემდე ასასვლელი კილომეტრნახევრიანი საფეხმავლო ბილიკია — გამოწვევა და საჩუქარი ერთდროულად.</p>
+      <div class="visit-info fade-item">
+        <div class="visit-box"><h3>900 მ</h3><p>საფეხმავლო ბილიკის სიგრძე</p></div>
+        <div class="visit-box"><h3>1800 – 2220 მ</h3><p>ბილიკის სიმაღლის დიაპაზონი</p></div>
+        <div class="visit-box"><h3>110 კმ</h3><p>ბათუმიდან ხულოს გავლით</p></div>
+      </div>
+      <p class="fade-item" style="max-width: 700px; margin: 30px auto 0; font-style: italic; color: #d4af37;">„აქ ისტორია ყოველ კოშკში ცოცხლობს.“</p>
+      <footer class="fade-item">
+        წყაროები:
+        <a href="https://ka.wikipedia.org/wiki/%E1%83%AE%E1%83%98%E1%83%AE%E1%83%90%E1%83%9C%E1%83%98%E1%83%A1_%E1%83%AA%E1%83%98%E1%83%AE%E1%83%94" target="_blank" rel="noopener noreferrer">Wikipedia</a> ·
+        <a href="https://georgia.travel/ka/%E1%83%AE%E1%83%98%E1%83%AE%E1%83%90%E1%83%9C%E1%83%98%E1%83%A1-%E1%83%AA%E1%83%98%E1%83%AE%E1%83%94" target="_blank" rel="noopener noreferrer">Georgia.Travel</a> ·
+        <a href="https://www.dzeglebi.ge/dzeglebi/x/xixanis_cixe.html" target="_blank" rel="noopener noreferrer">Dzeglebi.ge</a> ·
+        <a href="https://georgiantravelguide.com/ka/khikhanis-tsikhe" target="_blank" rel="noopener noreferrer">Georgian Travel Guide</a>
+      </footer>
+    </div>
+  </section>
+
+</div>
+
+<script src="future-school_2.js"></script>
+</body>
+</html>

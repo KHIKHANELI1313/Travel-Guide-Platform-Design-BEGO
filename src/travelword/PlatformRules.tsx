@@ -16,9 +16,9 @@ const REPORT_MAIL = `mailto:info@travelword.ge?subject=${encodeURIComponent("წ
 const pad = (n: number) => String(n).padStart(2, "0")
 const wide = () => window.matchMedia("(min-width: 1024px)").matches
 
-// the slide scrolls itself: bring `el` up to `offset` px below the top of the screen
+// bring `el` up to `offset` px below the top of the screen
 function scrollWithin(el: HTMLElement, offset: number) {
-  el.closest("[data-fp]")?.scrollBy({ top: el.getBoundingClientRect().top - offset, behavior: "smooth" })
+  window.scrollBy({ top: el.getBoundingClientRect().top - offset, behavior: "smooth" })
 }
 
 /** a group's spheres that match `q` (lower-cased): by number, name or rule text — all of them when the group's title does */
@@ -113,7 +113,7 @@ export default function PlatformRules() {
         <div className="container mx-auto px-4">
           {/* banner */}
           <header className="tw-fp-in relative isolate overflow-hidden rounded-3xl bg-forest-900 text-cream px-6 py-10 md:px-12 md:py-14 shadow-xl shadow-forest-950/15">
-            <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_0%,rgba(201,161,90,0.25),transparent_55%)]" />
+            <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_0%,rgba(22,119,255,0.25),transparent_55%)]" />
             <Scale className="absolute -right-8 -bottom-10 -z-10 w-56 h-56 md:w-80 md:h-80 text-gold-300/10" strokeWidth={1.25} aria-hidden="true" />
 
             <span className="text-gold-300 text-xs font-bold uppercase tracking-[0.2em]">TravelWord · ქცევის კოდექსი</span>
@@ -179,7 +179,7 @@ export default function PlatformRules() {
               {/* group bar: a scrolling chip row under the nav on phones, a sticky list beside the rules on wide screens */}
               <div
                 ref={barRef}
-                className="sticky top-16 z-20 -mx-4 px-4 py-3 bg-paper/90 backdrop-blur-md border-b border-sand-200 lg:top-20 lg:mx-0 lg:p-0 lg:bg-transparent lg:backdrop-blur-none lg:border-0"
+                className="sticky top-16 sm:top-20 z-20 -mx-4 px-4 py-3 bg-paper/90 backdrop-blur-md border-b border-sand-200 lg:top-20 lg:mx-0 lg:p-0 lg:bg-transparent lg:backdrop-blur-none lg:border-0"
               >
                 <label htmlFor="tw-rules-search" className="sr-only">სფეროს ძებნა</label>
                 <div className="relative">

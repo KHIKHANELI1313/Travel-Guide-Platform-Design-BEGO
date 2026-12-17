@@ -50,7 +50,7 @@ export default function RegionsMap({ selected, onSelect, onAddBusiness }: {
 
           <div className="grid lg:grid-cols-[1.2fr_1fr] gap-6 items-start">
             <div className="tw-fp-in [--i:1] min-w-0">
-              <div className="relative rounded-3xl bg-forest-900 bg-[radial-gradient(ellipse_at_30%_20%,rgba(201,161,90,0.16),transparent_60%)] p-3 sm:p-5 shadow-xl shadow-forest-950/15 ring-1 ring-gold-400/20">
+              <div className="relative rounded-3xl bg-forest-900 bg-[radial-gradient(ellipse_at_30%_20%,rgba(22,119,255,0.16),transparent_60%)] p-3 sm:p-5 shadow-xl shadow-forest-950/15 ring-1 ring-gold-400/20">
                 <svg viewBox="80 120 1050 560" className="w-full h-auto select-none" aria-hidden="true">
                   <defs>
                     <pattern id="tw-rm-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">

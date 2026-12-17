@@ -14,6 +14,7 @@ const en = {
   // header
   "nav.home": "Home",
   "nav.countries": "Countries",
+  "nav.georgia": "Georgia",
   "nav.hotels": "Hotels",
   "nav.transport": "Transport",
   "nav.culture": "Culture",
@@ -131,6 +132,7 @@ export type TKey = keyof typeof en
 const ka: Record<TKey, string> = {
   "nav.home": "მთავარი",
   "nav.countries": "ქვეყნები",
+  "nav.georgia": "საქართველო",
   "nav.hotels": "სასტუმროები",
   "nav.transport": "ტრანსპორტი",
   "nav.culture": "კულტურა",
@@ -241,6 +243,7 @@ const ka: Record<TKey, string> = {
 const tr: Record<TKey, string> = {
   "nav.home": "Ana Sayfa",
   "nav.countries": "Ülkeler",
+  "nav.georgia": "Gürcistan",
   "nav.hotels": "Oteller",
   "nav.transport": "Ulaşım",
   "nav.culture": "Kültür",
@@ -351,6 +354,7 @@ const tr: Record<TKey, string> = {
 const ru: Record<TKey, string> = {
   "nav.home": "Главная",
   "nav.countries": "Страны",
+  "nav.georgia": "Грузия",
   "nav.hotels": "Отели",
   "nav.transport": "Транспорт",
   "nav.culture": "Культура",

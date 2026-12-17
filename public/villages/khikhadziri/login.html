@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="შედით ან დარეგისტრირდით ხიხანის ციხის საზოგადოებაში.">
+<title>შესვლა | ხიხანის ციხე</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Georgian:wght@400;700;900&family=Noto+Sans+Georgian:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="bg-layer" aria-hidden="true" style="background-image: url('images/location-bg.avif');"></div>
+<div class="bg-overlay" aria-hidden="true"></div>
+
+<a href="future-school_2.html" class="back-link">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+  მთავარზე დაბრუნება
+</a>
+
+<main class="auth-wrap">
+  <div class="brand">
+    <svg class="brand-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M 15 85 L 15 45 L 25 45 L 25 35 L 30 35 L 30 45 L 40 45 L 40 30 L 45 25 L 50 20 L 55 25 L 60 30 L 60 45 L 70 45 L 70 35 L 75 35 L 75 45 L 85 45 L 85 85 Z"
+            fill="none" stroke="#d4af37" stroke-width="1.5"/>
+      <rect x="45" y="65" width="10" height="20" fill="none" stroke="#d4af37" stroke-width="1"/>
+      <circle cx="50" cy="15" r="2" fill="#d4af37"/>
+    </svg>
+    <span class="brand-name">ხიხანის ციხე</span>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-tabs" role="tablist">
+      <button type="button" class="auth-tab active" data-tab="signin" role="tab" aria-selected="true">შესვლა</button>
+      <button type="button" class="auth-tab" data-tab="signup" role="tab" aria-selected="false">რეგისტრაცია</button>
+    </div>
+
+    <h1 class="auth-heading" data-heading-signin="კეთილი იყოს თქვენი მობრძანება" data-heading-signup="შემოუერთდი საზოგადოებას">კეთილი იყოს თქვენი მობრძანება</h1>
+    <p class="auth-sub" data-sub-signin="შედით ანგარიშში, რომ შეინახოთ საყვარელი ისტორიები და გეგმები ვიზიტისთვის." data-sub-signup="შექმენით ანგარიში ერთ წუთში — უფასოდ.">შედით ანგარიშში, რომ შეინახოთ საყვარელი ისტორიები და გეგმები ვიზიტისთვის.</p>
+
+    <form class="auth-form" id="signin-form" data-panel="signin">
+      <div class="field">
+        <label for="signin-email">ელ. ფოსტა</label>
+        <input type="email" id="signin-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="signin-password">პაროლი</label>
+        <input type="password" id="signin-password" name="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="auth-submit">შესვლა</button>
+      <p class="auth-note" aria-live="polite"></p>
+    </form>
+
+    <form class="auth-form" id="signup-form" data-panel="signup" hidden>
+      <div class="field-row">
+        <div class="field">
+          <label for="signup-name">სახელი</label>
+          <input type="text" id="signup-name" name="given-name" autocomplete="given-name" required>
+        </div>
+        <div class="field">
+          <label for="signup-surname">გვარი</label>
+          <input type="text" id="signup-surname" name="family-name" autocomplete="family-name" required>
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="signup-country">ქვეყანა</label>
+          <input type="text" id="signup-country" name="country" autocomplete="country-name" required>
+        </div>
+        <div class="field">
+          <label for="signup-city">ქალაქი</label>
+          <input type="text" id="signup-city" name="city" autocomplete="address-level2" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="signup-email">ელ. ფოსტა</label>
+        <input type="email" id="signup-email" name="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="signup-password">პაროლი</label>
+        <input type="password" id="signup-password" name="password" autocomplete="new-password" required>
+      </div>
+      <div class="field">
+        <label for="signup-password-confirm">პაროლის გამეორება</label>
+        <input type="password" id="signup-password-confirm" name="password-confirm" autocomplete="new-password" required>
+      </div>
+      <button type="submit" class="auth-submit">რეგისტრაცია</button>
+      <p class="auth-note" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <p class="auth-footnote">„აქ ისტორია ყოველ კოშკში ცოცხლობს.“</p>
+</main>
+
+<script src="login.js"></script>
+</body>
+</html>

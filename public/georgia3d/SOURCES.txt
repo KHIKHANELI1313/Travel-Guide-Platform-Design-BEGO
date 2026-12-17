@@ -1,0 +1,18 @@
+Georgia 3D heritage map: the files in this folder
+==================================================
+
+satellite-3072.webp, satellite-2048.webp, satellite-256.webp
+  EOxCloudless 2017 (Sentinel-2 cloudless), https://cloudless.eox.at
+  by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2017),
+  released under Creative Commons Attribution 4.0 International (CC BY 4.0).
+  Changes: reprojected to the map's lon/lat grid (lon 39.35-47.35, lat 40.774-44.287),
+  slightly brightened, and the Black Sea recoloured by depth with its sea-floor relief.
+
+height.bin
+  Elevation in metres, little-endian Int16, 601 x 361 samples (west to east, north to south),
+  one sample every 2 map units of the same grid.
+  From Mapzen Terrain Tiles on AWS (terrarium, zoom 9), https://registry.opendata.aws/terrain-tiles/
+  Sources: SRTM (NASA), GMTED2010 (USGS), ETOPO1 (NOAA) and others listed at
+  https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+
+The sea colouring above also uses this elevation data.

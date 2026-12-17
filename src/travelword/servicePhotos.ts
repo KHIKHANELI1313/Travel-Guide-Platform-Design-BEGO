@@ -257,6 +257,9 @@ export const ELSEWHERE_COVERS: Record<string, { photo: string; alt: string; cred
  * English Wikipedia article. Monuments without one show their region's photo.
  */
 export const MONUMENT_PHOTOS: Record<string, { photo: string; credit: string }> = {
+  "Petra Fortress": { photo: commons("0/01", "Petra_Fortress%2C_Tsikhisdziri%2C_Georgia.jpg"), credit: "Kober / CC BY-SA 4.0" },
+  "Makhuntseti Bridge": { photo: commons("1/13", "Makhuntseti_Bridge_tourists.jpg"), credit: "Kober / CC BY-SA 4.0" },
+  "Dandalo Bridge": { photo: commons("b/b0", "%E1%83%93%E1%83%90%E1%83%9C%E1%83%93%E1%83%90%E1%83%9A%E1%83%9D%E1%83%A1_%E1%83%AE%E1%83%98%E1%83%93%E1%83%98_%2829027719244%29.jpg"), credit: "Max Benidze / CC BY-SA 2.0" },
   "Svetitskhoveli Cathedral": { photo: commons("b/bd", "Svetitskhoveli_Cathedral_09.23_%283%29.jpg"), credit: "Supanut Arunoprayote / CC BY 4.0" },
   "Jvari Monastery": { photo: commons("4/47", "Georgia_Jvari_monastery_IMG_9345_2070.jpg"), credit: "Alexxx1979 / CC BY-SA 4.0" },
   "Shio-Mgvime Monastery": { photo: commons("3/31", "Shio_Mghvime.jpg"), credit: "George Melashvili / CC BY-SA 3.0" },

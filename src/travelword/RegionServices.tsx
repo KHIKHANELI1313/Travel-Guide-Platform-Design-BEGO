@@ -50,9 +50,9 @@ const queryKey = (q: PriceQuery) => `${q.min}-${q.max}-${q.express}`
 
 /** the search results are grouped into these price tiers */
 const TIERS = [
-  { name: "ეკონომი", band: "20 ₾-მდე", upTo: 20, dot: "bg-forest-400 shadow-[0_0_12px_2px_rgba(111,163,131,0.6)]" },
-  { name: "სტანდარტი", band: "20 – 100 ₾", upTo: 100, dot: "bg-sand-300 shadow-[0_0_12px_2px_rgba(211,193,156,0.6)]" },
-  { name: "კომფორტი", band: "100 – 500 ₾", upTo: 500, dot: "bg-gold-300 shadow-[0_0_12px_2px_rgba(221,187,114,0.6)]" },
+  { name: "ეკონომი", band: "20 ₾-მდე", upTo: 20, dot: "bg-forest-400 shadow-[0_0_12px_2px_rgba(92,157,255,0.6)]" },
+  { name: "სტანდარტი", band: "20 – 100 ₾", upTo: 100, dot: "bg-sand-300 shadow-[0_0_12px_2px_rgba(203,213,225,0.6)]" },
+  { name: "კომფორტი", band: "100 – 500 ₾", upTo: 500, dot: "bg-gold-300 shadow-[0_0_12px_2px_rgba(22,119,255,0.6)]" },
   { name: "პრემიუმი", band: "500 ₾-დან", upTo: Infinity, dot: "bg-[#d08a6e] shadow-[0_0_12px_2px_rgba(208,138,110,0.6)]" },
 ]
 const tierOf = (price: number) => TIERS.find((t) => price <= t.upTo)!
@@ -213,7 +213,7 @@ export default function RegionServices({ region, onAddBusiness }: { region: Regi
       id={SERVICES_ID}
       initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.2 } }}
       transition={{ duration: 0.6 }}
-      className="relative isolate bg-forest-900 text-white scroll-mt-16"
+      className="relative isolate bg-forest-900 text-white scroll-mt-16 sm:scroll-mt-20"
     >
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
         <span className="absolute -top-40 -left-32 w-[42rem] h-[42rem] rounded-full bg-forest-500/25 blur-[120px] motion-safe:animate-[tw-drift_18s_ease-in-out_infinite_alternate]" />
@@ -229,7 +229,7 @@ export default function RegionServices({ region, onAddBusiness }: { region: Regi
       >
         <div className="lg:col-span-7">
           <motion.span variants={rise} className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-gold-300">
-            <span className="w-1.5 h-1.5 rounded-full bg-gold-400 shadow-[0_0_10px_2px_rgba(221,187,114,0.7)]" />
+            <span className="w-1.5 h-1.5 rounded-full bg-gold-400 shadow-[0_0_10px_2px_rgba(22,119,255,0.7)]" />
             {region.name} · სერვისები და ფასები
           </motion.span>
           <motion.h3 variants={rise} className="mt-5 font-heading text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.2] text-balance text-cream">
@@ -252,7 +252,7 @@ export default function RegionServices({ region, onAddBusiness }: { region: Regi
       </motion.header>
 
       {/* the filter stays under the page header while the band scrolls by */}
-      <div className="sticky top-16 z-20 border-y border-white/5 bg-forest-950/75 backdrop-blur-xl">
+      <div className="sticky top-16 sm:top-20 z-20 border-y border-white/5 bg-forest-950/75 backdrop-blur-xl">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-4">
           <div className="flex gap-1 overflow-x-auto rounded-full bg-white/5 ring-1 ring-white/10 p-1 [scrollbar-width:none]">
             {GROUPS.map((g) => {
@@ -274,7 +274,7 @@ export default function RegionServices({ region, onAddBusiness }: { region: Regi
                     <motion.span
                       layoutId="tw-rs-group"
                       className={`absolute inset-0 rounded-full ${
-                        priority ? "bg-linear-to-r from-gold-200 to-gold-300 shadow-[0_8px_24px_-8px_rgba(221,187,114,0.7)]" : "bg-cream shadow-[0_8px_24px_-8px_rgba(255,255,255,0.5)]"
+                        priority ? "bg-linear-to-r from-gold-200 to-gold-300 shadow-[0_8px_24px_-8px_rgba(22,119,255,0.7)]" : "bg-cream shadow-[0_8px_24px_-8px_rgba(255,255,255,0.5)]"
                       }`}
                       transition={{ type: "spring", stiffness: 420, damping: 36 }}
                     />
@@ -305,7 +305,7 @@ export default function RegionServices({ region, onAddBusiness }: { region: Regi
           ))}
         </motion.ul>
 
-        <div ref={detailRef} className="mt-16 md:mt-20 scroll-mt-36">
+        <div ref={detailRef} className="mt-16 md:mt-20 scroll-mt-36 sm:scroll-mt-40">
           <AnimatePresence mode="wait" initial={false}>
             {active && (
               <CategoryDetail
@@ -340,7 +340,7 @@ function CategoryCard({ category: c, on, onPick, bento = false, wide = false }: 
       {on && (
         <motion.span
           layoutId="tw-rs-picked"
-          className="absolute -inset-1 rounded-[1.4rem] bg-linear-to-br from-gold-300 via-gold-500 to-gold-400 shadow-[0_20px_50px_-12px_rgba(201,161,90,0.65)]"
+          className="absolute -inset-1 rounded-[1.4rem] bg-linear-to-br from-gold-300 via-gold-500 to-gold-400 shadow-[0_20px_50px_-12px_rgba(22,119,255,0.65)]"
           transition={{ type: "spring", stiffness: 380, damping: 34 }}
         />
       )}
@@ -357,7 +357,7 @@ function CategoryCard({ category: c, on, onPick, bento = false, wide = false }: 
             {c.emoji}
           </span>
           {on ? (
-            <span className="w-6 h-6 rounded-full bg-gold-400 text-forest-950 flex items-center justify-center shadow-lg"><Check className="w-3.5 h-3.5" strokeWidth={3} /></span>
+            <span className="w-6 h-6 rounded-full bg-[#1677FF] text-white flex items-center justify-center shadow-lg"><Check className="w-3.5 h-3.5" strokeWidth={3} /></span>
           ) : (
             <span className="inline-flex items-center gap-1 text-[10px] font-bold text-white/80 bg-forest-950/40 backdrop-blur-md ring-1 ring-white/15 px-2 py-0.5 rounded-full tabular-nums">
               {c.priority && <Star className="w-2.5 h-2.5 fill-gold-300 text-gold-300" aria-label="პრიორიტეტული" />}
@@ -458,7 +458,7 @@ function CategoryDetail({ category: c, region, index, total, onAddBusiness }: {
             <div className="mt-4 flex items-center gap-4">
               <button
                 type="submit"
-                className="group flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-cream text-forest-950 font-bold text-sm px-5 py-3 shadow-[0_12px_40px_-12px_rgba(255,255,255,0.45)] hover:bg-gold-300 transition-colors cursor-pointer"
+                className="group flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#1677FF] text-white font-bold text-sm px-5 py-3 shadow-[0_12px_40px_-12px_rgba(22,119,255,0.45)] hover:bg-blue-600 transition-colors cursor-pointer"
               >
                 <Search className="w-4 h-4 transition-transform duration-300 group-hover:scale-110" /> მოძებნე
               </button>
@@ -495,7 +495,7 @@ function CategoryDetail({ category: c, region, index, total, onAddBusiness }: {
         </motion.div>
       </div>
 
-      <div ref={resultsRef} className="mt-14 scroll-mt-36 flex flex-wrap items-end justify-between gap-3">
+      <div ref={resultsRef} className="mt-14 scroll-mt-36 sm:scroll-mt-40 flex flex-wrap items-end justify-between gap-3">
         <h5 className="font-heading text-xl md:text-2xl font-bold text-cream">სერვისები და ფასები</h5>
         <span className="flex flex-wrap items-center gap-2 text-xs">
           {query && (
@@ -530,7 +530,7 @@ function CategoryDetail({ category: c, region, index, total, onAddBusiness }: {
             <p className="mt-1 text-sm text-white/50">
               {query!.express ? "დაჩქარებით მხოლოდ ერთჯერადი მომსახურებაა ხელმისაწვდომი. " : ""}სცადეთ სხვა ფასი — ამ კატეგორიაში {range}.
             </p>
-            <button type="button" onClick={reset} className="mt-6 inline-flex items-center gap-2 rounded-full bg-cream text-forest-950 font-bold text-sm px-5 py-2.5 hover:bg-gold-300 transition-colors cursor-pointer">
+            <button type="button" onClick={reset} className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#1677FF] text-white font-bold text-sm px-5 py-2.5 hover:bg-blue-600 transition-colors cursor-pointer">
               ყველა სერვისის ნახვა
             </button>
           </motion.div>
@@ -609,7 +609,7 @@ function ServiceCard({ service: s, n, express = false, onOpen }: {
         type="button"
         onClick={onOpen}
         aria-haspopup="dialog"
-        className="group relative flex-1 flex flex-col overflow-hidden rounded-[1.1rem] text-left bg-white/[0.04] ring-1 ring-white/10 hover:ring-gold-400/50 hover:bg-white/[0.07] hover:-translate-y-1 hover:shadow-[0_24px_50px_-20px_rgba(201,161,90,0.45)] transition-[translate,box-shadow,background-color] duration-500 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-400"
+        className="group relative flex-1 flex flex-col overflow-hidden rounded-[1.1rem] text-left bg-white/[0.04] ring-1 ring-white/10 hover:ring-gold-400/50 hover:bg-white/[0.07] hover:-translate-y-1 hover:shadow-[0_24px_50px_-20px_rgba(22,119,255,0.45)] transition-[translate,box-shadow,background-color] duration-500 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-400"
       >
         <span className="relative block aspect-[4/3] overflow-hidden">
           <img src={sized(s.photo, 500)} alt="" loading="lazy" className="w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110" />
@@ -734,7 +734,7 @@ function ServiceDialog({ category: c, region, index, express, onIndex, onClose, 
   })
 
   return createPortal(
-    <div className="fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-6 font-['Noto_Sans_Georgian',Inter,sans-serif]">
+    <div className="tw-site fixed inset-0 z-60 flex items-center justify-center p-3 sm:p-6">
       <motion.div
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.35 }}
         onClick={onClose}
@@ -817,7 +817,7 @@ function ServiceDialog({ category: c, region, index, express, onIndex, onClose, 
                 <button
                   type="button"
                   onClick={onAddBusiness}
-                  className="group inline-flex items-center gap-2 rounded-full bg-cream text-forest-950 font-bold text-sm pl-5 pr-2 py-2 shadow-[0_12px_40px_-12px_rgba(255,255,255,0.45)] hover:bg-gold-300 transition-colors cursor-pointer"
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#1677FF] text-white font-bold text-sm pl-5 pr-2 py-2 shadow-[0_12px_40px_-12px_rgba(22,119,255,0.45)] hover:bg-blue-600 transition-colors cursor-pointer"
                 >
                   <Store className="w-4 h-4" /> დაამატე შენი ბიზნესი
                   <span className="w-8 h-8 rounded-full bg-forest-900 text-white flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5">

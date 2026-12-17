@@ -52,6 +52,11 @@ export function useAutoReveal(ref: RefObject<HTMLElement | null>, key: string, e
       for (const r of records) r.addedNodes.forEach((node) => { if (node instanceof HTMLElement) tagAll(node) })
     })
     mo.observe(root, { childList: true, subtree: true })
-    return () => { io.disconnect(); mo.disconnect() }
+    return () => {
+      io.disconnect()
+      mo.disconnect()
+      // whatever has not entered yet is released: a later run only tags elements without .ar, so it would stay hidden
+      root.querySelectorAll(".ar:not(.ar-in)").forEach((el) => el.classList.remove("ar"))
+    }
   }, [ref, key, enabled])
 }

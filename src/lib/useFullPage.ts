@@ -4,7 +4,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObje
    Every top-level child of the container is a slide (data-fp = prev | active | next, styled in CSS).
    Wheel / keys / swipe move between slides; a slide taller than the screen, or any inner scroll
    area (map panel lists, carousels…), scrolls natively first and only hands over at its edge. */
-export const FP_LOCK_MS = 1000
+export const FP_LOCK_MS = 400
 /** transition effects, cycled per slide: slide i enters with FP_FX[(i - 1) % n] */
 const FP_FX = ["rise", "slide", "zoom", "circle", "diagonal", "drop", "flip"]
 

@@ -232,21 +232,6 @@
   animation: app-reveal 0.65s ease-out both;
 }
 
-/* Page changes (keyed wrapper in App.tsx) */
-.page-enter {
-  animation: page-enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-.page-enter-fade {
-  animation: page-enter-fade 0.5s ease both;
-}
-@keyframes page-enter {
-  from { opacity: 0; transform: translateY(22px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes page-enter-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
 
 /* TravelWord trip planner hero: the full-screen photo settles in with a slow zoom */
 @keyframes tw-hero-zoom {
@@ -256,27 +241,6 @@
 /* platform rules: a group's cards rising in */
 @keyframes tw-rise {
   from { opacity: 0; translate: 0 24px; filter: blur(6px); }
-}
-.route-bar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  z-index: 400;
-  pointer-events: none;
-  background: linear-gradient(90deg, #8f6a2c, #c9a15a, #6fa383);
-  transform-origin: left;
-  animation: route-bar 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-@keyframes route-bar {
-  0% { transform: scaleX(0); opacity: 1; }
-  60% { transform: scaleX(1); opacity: 1; }
-  100% { transform: scaleX(1); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .page-enter { animation-name: page-enter-fade; }
-  .route-bar { display: none; }
 }
 
 /* Auto reveal (lib/autoReveal.ts): headings and text rise out of a blur, photos open out of a
@@ -557,7 +521,7 @@ html {
 
 body {
   font-family: 'Inter', sans-serif;
-  background-color: #f7f2e7;
+  background: #f7f2e7;
   color: #1e2a22;
   overflow-x: clip;
 }
@@ -799,4 +763,19 @@ body {
   .country-history__card:hover {
     transform: none;
   }
+}
+
+/* a light passing across a highlighted word (Georgia hero) */
+@media (prefers-reduced-motion: no-preference) {
+  .text-shine {
+    background: linear-gradient(100deg, #7CB3FF 40%, #fff 50%, #7CB3FF 60%) 0 0 / 250% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: text-shine 4s linear infinite;
+  }
+}
+@keyframes text-shine {
+  from { background-position: 100% 0; }
+  to { background-position: -66% 0; }
 }

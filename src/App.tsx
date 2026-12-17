@@ -21,8 +21,9 @@ import DateRangeSearch from "./components/date-range/DateRangeSearch"
 import TripPricingPanel from "./components/pricing/TripPricingPanel"
 import CountryHistory from "./components/CountryHistory"
 import CountryCulture from "./components/CountryCulture"
-import GeorgiaPage from "./components/GeorgiaPage"
 import TravelWordPlatform from "./travelword/TravelWordPlatform"
+import GeorgiaHub from "./georgia/GeorgiaHub"
+import { dropRegionHash, regionFromHash } from "./travelword/regionLink"
 import AuthPage from "./components/auth/AuthPage"
 import { hasPricingCatalog } from "./data/destinations/catalog"
 import { useAutoReveal } from "./lib/autoReveal"
@@ -219,22 +220,25 @@ function LanguageSwitcher() {
   )
 }
 
-function Header({ currentPage, onNavigate }: { currentPage: Page; onNavigate: NavigateFn }) {
+function Header({ currentPage, onNavigate, inGeorgia }: { currentPage: Page; onNavigate: NavigateFn; inGeorgia: boolean }) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const { t } = useI18n()
 
-  const navItems: Array<{ label: string; page: Page }> = [
+  const navItems: Array<{ label: string; page: Page; param?: string }> = [
     { label: t("nav.home"), page: "home" },
     { label: t("nav.countries"), page: "countries" },
+    { label: t("nav.georgia"), page: "country-detail", param: "Georgia" },
     { label: t("nav.hotels"), page: "hotels" },
     { label: t("nav.transport"), page: "transport" },
     { label: t("nav.culture"), page: "culture" },
     { label: t("nav.safety"), page: "safety" },
   ]
 
+  const isActive = (page: Page) => (page === "country-detail" ? inGeorgia : currentPage === page)
+
   return (
     <header className="font-['Inter',sans-serif] fixed top-0 left-0 right-0 z-50 bg-[#0B1F3A]/95 backdrop-blur-md border-b border-white/10">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-6 min-[1440px]:px-10 h-16 sm:h-20 flex items-center justify-between gap-3">
         <button onClick={() => onNavigate("home")} className="flex items-center gap-2.5 cursor-pointer min-w-0">
           <div className="w-9 h-9 rounded-xl bg-[#1677FF] flex items-center justify-center shrink-0">
             <Globe className="w-5 h-5 text-white" />
@@ -242,13 +246,13 @@ function Header({ currentPage, onNavigate }: { currentPage: Page; onNavigate: Na
           <span className="text-white font-bold text-lg sm:text-xl tracking-tight truncate">TravelWorld</span>
         </button>
 
-        <nav className="hidden lg:flex items-center gap-1">
-          {navItems.map(({ label, page }) => (
+        <nav className="hidden xl:flex items-center gap-0.5">
+          {navItems.map(({ label, page, param }) => (
             <button
               key={page}
-              onClick={() => onNavigate(page)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
-                currentPage === page ? "text-white bg-white/10" : "text-white/70 hover:text-white hover:bg-white/5"
+              onClick={() => onNavigate(page, param)}
+              className={`whitespace-nowrap px-2 min-[1440px]:px-3 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+                isActive(page) ? "text-white bg-white/10" : "text-white/70 hover:text-white hover:bg-white/5"
               }`}
             >
               {label}
@@ -258,10 +262,10 @@ function Header({ currentPage, onNavigate }: { currentPage: Page; onNavigate: Na
 
         <div className="flex items-center gap-2 sm:gap-3">
           <LanguageSwitcher />
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden xl:flex items-center gap-2 whitespace-nowrap">
             <button
               onClick={() => onNavigate("profile")}
-              className="px-4 py-2 text-sm font-medium text-white/80 hover:text-white transition-colors cursor-pointer"
+              className="px-2 py-2 text-sm font-medium text-white/80 hover:text-white transition-colors cursor-pointer"
             >
               {t("nav.login")}
             </button>
@@ -274,7 +278,7 @@ function Header({ currentPage, onNavigate }: { currentPage: Page; onNavigate: Na
           </div>
 
           <button
-            className="lg:hidden inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-white cursor-pointer hover:bg-white/10"
+            className="xl:hidden inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-white cursor-pointer hover:bg-white/10"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? t("nav.closeMenu") : t("nav.openMenu")}
             aria-expanded={mobileOpen}
@@ -285,13 +289,13 @@ function Header({ currentPage, onNavigate }: { currentPage: Page; onNavigate: Na
       </div>
 
       {mobileOpen && (
-        <div className="lg:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-[#0B1F3A] border-t border-white/10 px-4 sm:px-6 py-4 flex flex-col gap-1">
-          {navItems.map(({ label, page }) => (
+        <div className="xl:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto bg-[#0B1F3A] border-t border-white/10 px-4 sm:px-6 py-4 flex flex-col gap-1">
+          {navItems.map(({ label, page, param }) => (
             <button
               key={page}
-              onClick={() => { onNavigate(page); setMobileOpen(false) }}
+              onClick={() => { onNavigate(page, param); setMobileOpen(false) }}
               className={`text-left px-4 py-3 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
-                currentPage === page ? "text-white bg-white/10" : "text-white/80 hover:text-white hover:bg-white/10"
+                isActive(page) ? "text-white bg-white/10" : "text-white/80 hover:text-white hover:bg-white/10"
               }`}
             >
               {label}
@@ -318,23 +322,25 @@ function Header({ currentPage, onNavigate }: { currentPage: Page; onNavigate: Na
 
 function Footer({ onNavigate }: { onNavigate: NavigateFn }) {
   const { t, tx } = useI18n()
+  const footerRef = useRef<HTMLElement>(null)
+  useAutoReveal(footerRef, "footer")
   return (
-    <footer className="bg-forest-950 text-cream">
+    <footer ref={footerRef} className="bg-[#0B1F3A] text-white">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 py-16">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           <div>
             <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-9 h-9 rounded-lg bg-forest-950 ring-1 ring-gold-400/50 flex items-center justify-center">
-                <Globe className="w-5 h-5 text-gold-300" />
+              <div className="w-9 h-9 rounded-lg bg-[#1677FF] flex items-center justify-center">
+                <Globe className="w-5 h-5 text-white" />
               </div>
-              <span className="font-heading font-bold text-xl text-cream">Travel<span className="text-gold-300">World</span></span>
+              <span className="font-heading font-bold text-xl text-white">Travel<span className="text-[#7CB3FF]">World</span></span>
             </div>
             <p className="text-white/50 text-sm leading-relaxed">
               {t("footer.tagline")}
             </p>
           </div>
           <div>
-            <h4 className="font-bold mb-4 text-gold-300 uppercase text-xs tracking-[0.2em]">{t("footer.explore")}</h4>
+            <h4 className="font-bold mb-4 text-[#7CB3FF] uppercase text-xs tracking-[0.2em]">{t("footer.explore")}</h4>
             <ul className="space-y-2.5">
               {(["countries", "hotels", "restaurants", "map"] as Page[]).map((p) => (
                 <li key={p}>
@@ -346,7 +352,7 @@ function Footer({ onNavigate }: { onNavigate: NavigateFn }) {
             </ul>
           </div>
           <div>
-            <h4 className="font-bold mb-4 text-gold-300 uppercase text-xs tracking-[0.2em]">{t("footer.support")}</h4>
+            <h4 className="font-bold mb-4 text-[#7CB3FF] uppercase text-xs tracking-[0.2em]">{t("footer.support")}</h4>
             <ul className="space-y-2.5">
               {[t("footer.help"), t("footer.contact"), t("footer.safetyTips"), t("footer.privacy")].map((item) => (
                 <li key={item}>
@@ -356,10 +362,10 @@ function Footer({ onNavigate }: { onNavigate: NavigateFn }) {
             </ul>
           </div>
           <div>
-            <h4 className="font-bold mb-4 text-gold-300 uppercase text-xs tracking-[0.2em]">{t("footer.follow")}</h4>
+            <h4 className="font-bold mb-4 text-[#7CB3FF] uppercase text-xs tracking-[0.2em]">{t("footer.follow")}</h4>
             <div className="flex gap-3">
               {[Instagram, Facebook, Youtube, Twitter].map((Icon, i) => (
-                <a key={i} href="#" className="w-9 h-9 rounded-lg bg-white/10 hover:bg-forest-900 flex items-center justify-center transition-colors">
+                <a key={i} href="#" className="w-9 h-9 rounded-lg bg-white/10 hover:bg-[#1677FF] flex items-center justify-center transition-colors">
                   <Icon className="w-4 h-4" />
                 </a>
               ))}
@@ -2045,8 +2051,8 @@ function MapPage() {
 // ——————————————————————————————————————————————————
 
 // TravelWord Georgia: regions, service catalog with price comparison, budget calculator
-function TripPlannerPage({ onNavigate }: { onNavigate: NavigateFn }) {
-  return <TravelWordPlatform onHome={() => onNavigate("home")} onLogin={() => onNavigate("profile")} />
+function TripPlannerPage() {
+  return <TravelWordPlatform />
 }
 
 // ——————————————————————————————————————————————————
@@ -2498,15 +2504,40 @@ function IntroSplash({ onDone }: { onDone: () => void }) {
 }
 
 export default function App() {
-  const [page, setPage] = useState<Page>("home")
-  const [selectedCountry, setSelectedCountry] = useState("Japan")
+  // a region's address (#region=adjara) opens straight on the Georgia page
+  const [page, setPage] = useState<Page>(() => (regionFromHash() ? "country-detail" : "home"))
+  const [selectedCountry, setSelectedCountry] = useState(() => (regionFromHash() ? "Georgia" : "Japan"))
   const [categoryFilter, setCategoryFilter] = useState<string | null>(null)
   const [countryDetailTab, setCountryDetailTab] = useState<string | null>(null)
   const [showIntro, setShowIntro] = useState(
     () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   )
 
+  // a new visit starts the Georgia page afresh, even when it is already open
+  const [georgiaVisit, setGeorgiaVisit] = useState(0)
+
+  // each history entry without a region remembers its page, so Back from a region returns there
+  useEffect(() => {
+    if (!regionFromHash()) window.history.replaceState({ page }, "")
+  }, [page])
+
+  // a region link on another page, or Back to one, brings up the Georgia page
+  useEffect(() => {
+    const follow = () => {
+      if (regionFromHash()) {
+        setSelectedCountry("Georgia")
+        setPage("country-detail")
+      } else if (window.history.state?.page) {
+        setPage(window.history.state.page)
+      }
+    }
+    window.addEventListener("hashchange", follow)
+    return () => window.removeEventListener("hashchange", follow)
+  }, [])
+
   const navigate: NavigateFn = (p, param, tab) => {
+    dropRegionHash()
+    if (p === "country-detail") setGeorgiaVisit((n) => n + 1)
     if (p === "countries") setCategoryFilter(param ?? null)
     else if (param) setSelectedCountry(param)
     if (p === "country-detail") setCountryDetailTab(tab ?? null)
@@ -2514,13 +2545,14 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
 
-  // Georgia has its own page design, with its own nav and footer
+  // Georgia has its own page: sections that open one at a time (georgia/GeorgiaHub)
   const isGeorgia = page === "country-detail" && selectedCountry === "Georgia"
-  // the trip planner and the login page have their own nav
-  const showHeader = page !== "admin" && page !== "trip-planner" && page !== "profile" && !isGeorgia
-  // the trip planner has its own TravelWord footer; the login page is a single screen
-  const showFooter = !["admin", "ai-assistant", "map", "trip-planner", "profile"].includes(page) && !isGeorgia
-  const contentPad = showHeader && page !== "home"
+  // the login page has its own nav
+  const showHeader = page !== "admin" && page !== "profile"
+  // the login page is a single screen
+  const showFooter = !["admin", "ai-assistant", "map", "profile"].includes(page)
+  // the home, trip planner and Georgia heroes run under the header
+  const contentPad = showHeader && page !== "home" && page !== "trip-planner" && !isGeorgia
   const pageKey = page === "country-detail" ? `${page}-${selectedCountry}` : page
 
   // headings, text and photos of every page animate in as they appear
@@ -2532,23 +2564,15 @@ export default function App() {
       {showIntro && <IntroSplash onDone={() => setShowIntro(false)} />}
 
       <div className={showIntro ? "invisible" : "animate-app-reveal"}>
-        {showHeader && <Header currentPage={page} onNavigate={navigate} />}
+        {showHeader && <Header currentPage={page} onNavigate={navigate} inGeorgia={isGeorgia} />}
 
         {/* page-change animation: a bar sweeps across the top and the new page fades/rises in.
             The trip planner only fades here — it has its own fixed nav, which a
             leftover transform from the rise animation would pin to the page instead of the viewport. */}
-        <div key={`bar-${pageKey}`} className="route-bar" aria-hidden="true" />
-        <div key={pageKey} ref={pageRef} className={`${contentPad ? "pt-20 " : ""}${page === "trip-planner" || isGeorgia ? "page-enter-fade" : "page-enter"}`}>
+        <div key={pageKey} ref={pageRef} className={contentPad ? "pt-20" : undefined}>
           {page === "home" && <HomePage onNavigate={navigate} />}
           {page === "countries" && <CountriesPage onNavigate={navigate} initialCategory={categoryFilter} />}
-          {isGeorgia && (
-            <GeorgiaPage
-              onHome={() => navigate("home")}
-              onCountries={() => navigate("countries")}
-              onHotels={() => navigate("hotels")}
-              onPlanTrip={() => navigate("trip-planner")}
-            />
-          )}
+          {isGeorgia && <GeorgiaHub key={georgiaVisit} />}
           {page === "country-detail" && !isGeorgia && (
             <CountryDetailPage onNavigate={navigate} selectedCountry={selectedCountry} initialTab={countryDetailTab} />
           )}
@@ -2557,7 +2581,7 @@ export default function App() {
           {page === "culture" && <CulturePage />}
           {page === "safety" && <SafetyPage />}
           {page === "map" && <MapPage />}
-          {page === "trip-planner" && <TripPlannerPage onNavigate={navigate} />}
+          {page === "trip-planner" && <TripPlannerPage />}
           {page === "ai-assistant" && <AIAssistantPage />}
           {page === "gallery" && <GalleryPage />}
           {page === "profile" && (

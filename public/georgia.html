@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>აღმოაჩინე საქართველო</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: { extend: { fontFamily: { sans: ['Inter', '"Noto Sans Georgian"', 'sans-serif'] } } }
+        }
+    </script>
+
+    <style>
+        body { background: #F5F7FA; color: #111827; overflow-x: hidden; }
+        :is(button, input, select):focus-visible { outline: 2px solid #1677FF; outline-offset: 2px; }
+    </style>
+</head>
+<body class="flex min-h-screen flex-col font-sans antialiased selection:bg-[#1677FF] selection:text-white">
+
+    <!-- Hero: a dark photo hero with the search card over its edge, like the home page -->
+    <section class="relative isolate flex flex-1 min-h-[58svh] flex-col overflow-hidden bg-[#020617] text-white">
+        <div id="heroBg" class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true"></div>
+        <div class="flex flex-1 items-center justify-center px-4 pt-12 pb-20 sm:pb-28 text-center">
+            <div class="max-w-4xl">
+                <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-[#7CB3FF]">ისტორია • კულტურა • ტურიზმი</p>
+                <h1 class="mb-4 text-3xl sm:text-5xl font-bold leading-tight">აღმოაჩინე <span class="text-[#7CB3FF]">საქართველო</span></h1>
+                <p class="mx-auto max-w-2xl text-sm sm:text-lg leading-relaxed text-white/80">8000 წლიანი ღვინის, თოვლიანი მთებისა და უძველესი კულტურის ქვეყანა</p>
+            </div>
+        </div>
+        <span id="heroCredit" class="absolute right-4 top-3 text-[10px] text-white/50"></span>
+    </section>
+
+    <section class="relative z-10 -mt-10 sm:-mt-16 px-4 pb-6 sm:px-6 lg:px-10">
+        <div class="mx-auto max-w-6xl rounded-2xl border border-white/50 bg-white/90 p-5 sm:p-6 shadow-xl shadow-black/10 backdrop-blur-xl">
+            <p class="mb-4 text-sm font-semibold uppercase tracking-wider text-[#64748B]">რისი ნახვა გინდა?</p>
+            <form id="searchForm" class="flex flex-col gap-4 md:flex-row">
+                <label class="flex min-w-0 items-center gap-3 rounded-xl border border-gray-200 bg-white/70 px-4 py-3 focus-within:border-[#1677FF] focus-within:ring-2 focus-within:ring-[#1677FF]/15 md:flex-1">
+                    <i class="fa-solid fa-location-dot w-5 text-center text-[#1677FF]"></i>
+                    <input id="searchInput" type="search" aria-label="ძებნა" placeholder="მუზეუმი, ციხე, სასტუმრო ან ქალაქი" autocomplete="off" class="w-full min-w-0 bg-transparent text-sm text-gray-700 outline-none placeholder-gray-400">
+                </label>
+                <label class="flex min-w-0 items-center gap-3 rounded-xl border border-gray-200 bg-white/70 px-4 py-3 focus-within:border-[#1677FF] focus-within:ring-2 focus-within:ring-[#1677FF]/15 md:w-60">
+                    <i class="fa-solid fa-compass w-5 text-center text-[#1677FF]"></i>
+                    <select aria-label="კატეგორია" class="w-full cursor-pointer bg-transparent text-sm text-gray-700 outline-none">
+                        <option>ყველა კატეგორია</option>
+                        <option>მუზეუმები</option>
+                        <option>ციხეები და ძეგლები</option>
+                        <option>სასტუმრო და სერვისები</option>
+                    </select>
+                </label>
+                <button type="submit" class="flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#1677FF] px-6 sm:px-8 py-3 font-semibold text-white transition-colors hover:bg-blue-600">
+                    <i class="fa-solid fa-magnifying-glass text-sm"></i> ძებნა
+                </button>
+            </form>
+            <p id="searchStatus" role="status" class="mt-3 text-sm text-[#64748B] empty:hidden"></p>
+
+            <div id="popular" class="mt-4 flex flex-wrap items-center gap-2 text-sm">
+                <span class="mr-1 text-[#64748B]">პოპულარული:</span>
+                <button type="button" class="rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-gray-700 transition-colors hover:border-[#1677FF] hover:text-[#1677FF]">თბილისი</button>
+                <button type="button" class="rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-gray-700 transition-colors hover:border-[#1677FF] hover:text-[#1677FF]">ბათუმი</button>
+                <button type="button" class="rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-gray-700 transition-colors hover:border-[#1677FF] hover:text-[#1677FF]">კახეთი</button>
+                <button type="button" class="rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-gray-700 transition-colors hover:border-[#1677FF] hover:text-[#1677FF]">ყაზბეგი</button>
+                <button type="button" class="rounded-full border border-gray-200 bg-white px-3.5 py-1.5 text-gray-700 transition-colors hover:border-[#1677FF] hover:text-[#1677FF]">მესტია</button>
+            </div>
+        </div>
+    </section>
+
+    <script src="/georgia-bg.js"></script>
+    <script>
+        // საძიებო შედეგები ჯერ არ არის: გვერდის სექციები წაშლილია
+        const status = document.getElementById('searchStatus');
+        document.getElementById('searchForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            status.textContent = 'ძებნის შედეგები მალე დაემატება.';
+        });
+        document.querySelectorAll('#popular button').forEach((button) => button.addEventListener('click', () => {
+            document.getElementById('searchInput').value = button.textContent;
+        }));
+    </script>
+</body>
+</html>
